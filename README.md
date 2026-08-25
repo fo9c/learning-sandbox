@@ -1,2 +1,26 @@
-# learning-sandbox
-A personal sandbox for learning, experiments, prototypes, and lessons from failure.
+# Learning Sandbox
+
+个人学习、技术试错和失败复盘仓库。这里首先记录问题、验证证据和最终结论；可运行源码与部署说明放在各项目内部的 `project/` 目录。
+
+## 目录约定
+
+```text
+试错/
+└─ 项目名-实际业务/
+   ├─ README.md     # 默认入口：试错学习笔记
+   └─ project/      # 源码、配置与部署说明
+```
+
+## 项目索引
+
+| 项目 | 实际业务 | 验证状态 | 快速入口 |
+| --- | --- | --- | --- |
+| SupplyScope | 1688 商品与供应商数据获取 | Demo 闭环及局部页面读取通过；真实完整链路未通过 | [试错笔记](试错/SupplyScope-1688数据获取脚本/) · [项目文件](试错/SupplyScope-1688数据获取脚本/project/) |
+| 1688-agent | 1688 找货源工厂 Electron 自动化 | 仅静态分析，未启动验证 | [试错笔记](试错/1688-agent-1688找货源工厂脚本/) · [静态快照](试错/1688-agent-1688找货源工厂脚本/project/) |
+
+## 证据边界
+
+- “代码存在”不等于“功能已经运行成功”。
+- “读取过局部 DOM”不等于“完整采集链路稳定可用”。
+- 私人仓库不保存 Cookie、Token、浏览器档案、真实业务数据或本地数据库。
+- 第三方样本会明确标注来源边界，不作为个人原创成果展示。

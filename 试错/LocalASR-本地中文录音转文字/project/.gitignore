@@ -1,0 +1,9 @@
+.venv/
+.build-venv/
+build/
+dist/
+release/
+models/
+__pycache__/
+*.pyc
+*_转写.txt

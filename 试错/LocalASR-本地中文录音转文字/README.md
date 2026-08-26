@@ -20,7 +20,7 @@
 ## 项目与发布包
 
 - [查看源码、测试与构建脚本](project/)
-- [下载 Windows 便携版 v0.1.0](https://github.com/fo9c3a/learning-sandbox/releases/download/localasr-v0.1.0/本地语音转文字_Windows便携版.zip)
+- [下载 Windows 便携版 v0.1.0](https://github.com/fo9c3a/learning-sandbox/releases/download/localasr-v0.1.0/LocalASR_Windows_Portable_v0.1.0.zip)
 - 发布包大小：538,795,128 字节（约 514 MiB）
 - SHA256：`665E832216DC90CE93F21E27EFF5F78795C37FFEF12F073D175DFE03A7726BC8`
 

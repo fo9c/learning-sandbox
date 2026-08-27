@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Free Debate</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell" aria-label="Free Debate 哲学圆桌桌面应用">
+      <aside class="sidebar" aria-label="当前思考场">
+        <div class="brand-row">
+          <div class="brand-mark">FD</div>
+          <div>
+            <h1>Free Debate</h1>
+            <p>本地哲学圆桌分析工具</p>
+          </div>
+        </div>
+
+        <div class="side-scroll">
+          <section class="side-section">
+            <div class="section-title">
+              <h3>当前思考场</h3>
+              <span>主分析</span>
+            </div>
+            <div class="focus-card">
+              <strong>当前主争议</strong>
+              <p id="primaryDispute">等待用户设定圆桌核心论点。</p>
+            </div>
+            <div class="focus-card">
+              <strong>主持人判断</strong>
+              <p id="moderatorDecision">圆桌尚未开始。进入后将按固定席位顺序审查每位思想代表是否应发言或沉默。</p>
+            </div>
+          </section>
+
+          <section class="side-section event-section">
+            <div class="section-title">
+              <h3>新观点队列</h3>
+              <span>关键事件</span>
+            </div>
+            <div class="record-table" id="recordTable" aria-label="新观点与关键影响表">
+              <div class="record-row header">
+                <span>节点</span>
+                <span>关键事件</span>
+                <span>影响</span>
+              </div>
+              <div class="record-row">
+                <span>-</span>
+                <span>等待开场论点</span>
+                <span>未开始</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="sidebar-footer">
+          <button class="secondary-action" type="button" id="settingsButton">设置</button>
+          <button class="primary-action" type="button" id="newChatButton">
+            <span aria-hidden="true">+</span>
+            新建圆桌
+          </button>
+        </div>
+      </aside>
+
+      <section class="chat-panel" aria-label="圆桌对话区">
+        <header class="chat-header">
+          <div>
+            <h2 id="chatTitle">等待圆桌开始</h2>
+            <p id="ruleSummary">主持人制度：用户发言后锁定输入，按圆桌顺序逐席审查；本轮结束后用户才能继续发言。</p>
+            <div class="seat-order" aria-label="圆桌席位顺序">
+              <span class="seat-chip pragmatic">实践</span>
+              <span class="seat-chip analyst">概念</span>
+              <span class="seat-chip critic">批判</span>
+              <span class="seat-chip interpreter">诠释</span>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button class="ghost-button" type="button" id="rulesButton">圆桌守则</button>
+            <button class="ghost-button" type="button">导出</button>
+          </div>
+        </header>
+
+        <div class="messages" id="messages" aria-live="polite"></div>
+
+        <form class="composer" id="composer">
+          <textarea
+            id="messageInput"
+            rows="1"
+            placeholder="本轮结束后，你可以继续回应、质疑或提出新观点"
+            aria-label="输入消息"
+          ></textarea>
+          <button class="send-button" id="sendButton" type="submit" aria-label="发送消息">发送</button>
+        </form>
+
+        <section class="setup-panel" id="setupPanel" aria-label="圆桌开始设置">
+          <div class="setup-card">
+            <div>
+              <p class="eyebrow">开始一场哲学圆桌</p>
+              <h2>设定核心论点与角色模板</h2>
+              <p class="setup-copy">开场输入会成为整场圆桌的核心论点，并自动触发第一轮。第一轮期间用户不能继续输入，直到所有席位完成发言或沉默审查。</p>
+            </div>
+
+            <div class="api-warning" id="apiWarning">
+              <div>
+                <strong>尚未配置模型接口</strong>
+                <span>请先配置 OpenCloud/龙虾 或 DeepSeek。未配置时不会使用写死文本生成假回复。</span>
+              </div>
+              <button class="ghost-button" type="button" id="openSettingsFromSetup">打开设置</button>
+            </div>
+
+            <label for="topicInput">你要讨论的观点或问题</label>
+            <textarea id="topicInput" rows="4">自由意志是否只是人类为了给责任制度找理由而制造出来的幻觉？</textarea>
+
+            <label for="templateSelect">角色模板</label>
+            <select id="templateSelect">
+              <option>功能型四席：实践 / 概念 / 批判 / 诠释</option>
+              <option>学派型四席：实用主义 / 结构主义 / 批判理论 / 现象学</option>
+            </select>
+
+            <button class="start-button" id="startRoundtable" type="button" disabled>先配置模型接口</button>
+          </div>
+        </section>
+
+        <section class="rules-panel hidden" id="rulesPanel" aria-label="圆桌守则">
+          <div class="rules-card">
+            <div class="rules-header">
+              <div>
+                <p class="eyebrow">Roundtable Protocol</p>
+                <h2>圆桌协议守则</h2>
+              </div>
+              <button class="ghost-button" type="button" id="closeRulesButton">关闭</button>
+            </div>
+            <div class="rules-content">
+              <section>
+                <h3>简短守则</h3>
+                <ul>
+                  <li>用户在开场页输入核心论点，系统立刻开启第一轮。</li>
+                  <li>每轮都从用户发言开始，随后按圆桌席位顺序审查所有思想代表。</li>
+                  <li>一轮没有结束前，用户不能继续输入。</li>
+                  <li>相关角色发言，不相关角色沉默；沉默也算完成席位审查。</li>
+                  <li>主持人不表达哲学立场，只负责秩序、判断和记录。</li>
+                </ul>
+              </section>
+              <section>
+                <h3>完整规则</h3>
+                <ol>
+                  <li>开场输入视为用户为整场圆桌设定的核心论点或核心问题。</li>
+                  <li>第一轮由主持人宣布议题，并按固定圆桌顺序让所有思想代表依次接受发言审查。</li>
+                  <li>每位思想代表在自己的席位上只有两种结果：发言，或因相关性不足而沉默。</li>
+                  <li>如果用户发言是宽泛问题，例如“人活着的意义是什么”，主持人倾向于让所有角色发言。</li>
+                  <li>如果用户只反驳某一位角色，主持人仍会按席位检查其他角色是否因思想冲突或支持关系而需要加入。</li>
+                  <li>每轮结束前，输入框保持锁定，防止用户和某一位角色形成一问一答的死循环。</li>
+                  <li>每轮结束后，主持人释放输入权，用户可以回应、质疑、补充或提出新的观点。</li>
+                  <li>局外记录只记录关键事件，不记录每一次普通发言。</li>
+                </ol>
+              </section>
+              <section>
+                <h3>目的</h3>
+                <p>这套规则的目的不是快速给答案，而是让用户的观点在多个思想传统的压力下被展开、质询、改写和定位。</p>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <section class="settings-panel hidden" id="settingsPanel" aria-label="设置">
+          <div class="settings-card">
+            <div class="rules-header">
+              <div>
+                <p class="eyebrow">Settings</p>
+                <h2>基础设置</h2>
+              </div>
+              <button class="ghost-button" type="button" id="closeSettingsButton">关闭</button>
+            </div>
+
+            <div class="settings-content">
+              <section>
+                <h3>模型接口</h3>
+                <p class="setup-copy">先按 OpenAI-compatible 接口预留。DeepSeek 可填官方地址；本地 WSL 服务如果兼容 `/v1/chat/completions`，也可以直接填本地地址。</p>
+                <div class="settings-grid">
+                  <label for="providerSelect">接口类型</label>
+                  <select id="providerSelect">
+                    <option value="local">本地 / OpenAI-compatible</option>
+                    <option value="deepseek">DeepSeek API</option>
+                  </select>
+
+                  <label for="apiBaseInput">API Base URL</label>
+                  <input id="apiBaseInput" value="http://127.0.0.1:11434/v1" />
+
+                  <label for="modelInput">模型名称</label>
+                  <input id="modelInput" value="deepseek-chat" />
+
+                  <label for="apiKeyInput">API Key</label>
+                  <input id="apiKeyInput" type="password" placeholder="本地服务可留空；DeepSeek 需要填写" />
+                </div>
+                <p class="settings-status" id="settingsStatus"></p>
+                <button class="start-button" id="saveSettingsButton" type="button">保存设置</button>
+              </section>
+
+              <section>
+                <h3>四位思想代表提示词</h3>
+                <div class="prompt-list" id="promptList"></div>
+              </section>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <aside class="inspector" aria-label="思想场分析">
+        <section class="inspector-section">
+          <div class="section-title">
+            <h3>用户观点雷达</h3>
+            <span>暂定指标</span>
+          </div>
+          <div class="radar-card">
+            <div class="radar-chart" aria-label="用户观点雷达图">
+              <svg viewBox="0 0 220 220" role="img" aria-labelledby="radarTitle">
+                <title id="radarTitle">用户观点五维雷达图</title>
+                <g class="radar-grid">
+                  <polygon points="110,26 190,84 159,178 61,178 30,84" />
+                  <polygon points="110,48 169,91 146,160 74,160 51,91" />
+                  <polygon points="110,70 148,98 134,142 86,142 72,98" />
+                  <line x1="110" y1="110" x2="110" y2="26" />
+                  <line x1="110" y1="110" x2="190" y2="84" />
+                  <line x1="110" y1="110" x2="159" y2="178" />
+                  <line x1="110" y1="110" x2="61" y2="178" />
+                  <line x1="110" y1="110" x2="30" y2="84" />
+                </g>
+                <polygon class="radar-fill" points="110,58 152,96 132,141 82,149 63,95" />
+                <g class="radar-points">
+                  <circle cx="110" cy="58" r="3.5" />
+                  <circle cx="152" cy="96" r="3.5" />
+                  <circle cx="132" cy="141" r="3.5" />
+                  <circle cx="82" cy="149" r="3.5" />
+                  <circle cx="63" cy="95" r="3.5" />
+                </g>
+                <g class="radar-labels">
+                  <text x="110" y="16" text-anchor="middle">概念</text>
+                  <text x="205" y="82" text-anchor="start">论证</text>
+                  <text x="168" y="199" text-anchor="middle">承压</text>
+                  <text x="52" y="199" text-anchor="middle">解释</text>
+                  <text x="15" y="82" text-anchor="end">一致</text>
+                </g>
+              </svg>
+            </div>
+            <div class="metric-list">
+              <span>概念清晰度 62</span>
+              <span>论证完整度 48</span>
+              <span>反驳承受力 41</span>
+              <span>现实解释力 54</span>
+              <span>价值一致性 58</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="inspector-section">
+          <div class="section-title">
+            <h3>舆论风向</h3>
+            <span>暂定</span>
+          </div>
+          <div class="field-status">
+            <div class="status-line">
+              <span>当前气候</span>
+              <strong id="fieldClimate">未开始</strong>
+            </div>
+            <div class="status-line">
+              <span>主压力点</span>
+              <strong id="pressurePoint">等待议题</strong>
+            </div>
+            <div class="status-line">
+              <span>用户回应</span>
+              <strong id="userResponseState">等待开场</strong>
+            </div>
+          </div>
+          <div class="bar-list" aria-label="场上倾向条形图">
+            <div class="bar-row">
+              <span>支持</span>
+              <div class="bar-track"><div class="bar-fill pragmatic" id="supportBar" style="width: 20%"></div></div>
+              <strong id="supportValue">20%</strong>
+            </div>
+            <div class="bar-row">
+              <span>质询</span>
+              <div class="bar-track"><div class="bar-fill critic" id="challengeBar" style="width: 50%"></div></div>
+              <strong id="challengeValue">50%</strong>
+            </div>
+            <div class="bar-row">
+              <span>转化</span>
+              <div class="bar-track"><div class="bar-fill interpreter" id="transformBar" style="width: 30%"></div></div>
+              <strong id="transformValue">30%</strong>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <div class="agent-tooltip hidden" id="agentTooltip" role="tooltip"></div>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

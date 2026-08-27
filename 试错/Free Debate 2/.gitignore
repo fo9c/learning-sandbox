@@ -1,0 +1,21 @@
+node_modules/
+dist/
+out/
+*.log
+__pycache__/
+*.pyc
+
+# Local analysis artifacts that are not part of Free Debate
+capdeps/
+capdeps_local/
+pydeps/
+wheels/
+ghidra_appdata/
+ghidra_projects/
+ghidra_scripts/
+*_scan.py
+*_scan.txt
+peb_window_scan.py
+peb_windows.txt
+py_analyze_body.py
+body_dll_authorization_notes.md

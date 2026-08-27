@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+data/
+runtime/
+tools/*.exe
+__pycache__/
+*.py[cod]
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.wav
+*.zip

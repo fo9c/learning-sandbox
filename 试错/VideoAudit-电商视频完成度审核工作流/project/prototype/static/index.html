@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="员工视频提交前本地审核工具">
+  <title>审核助手</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b3b4a'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='38' fill='white'%3E%E5%AE%A1%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  <header class="topbar">
+    <div class="brand-lockup">
+      <div class="brand-mark" aria-hidden="true">审</div>
+      <div>
+        <strong>审核助手</strong>
+        <span>员工成片提交前自检</span>
+      </div>
+    </div>
+    <div class="runtime-status" id="runtime-status" aria-live="polite">正在检查本地服务</div>
+  </header>
+
+  <div class="rule-modal" id="rule-modal" role="dialog" aria-modal="true" aria-labelledby="rule-modal-title" aria-describedby="rule-modal-description" aria-busy="true">
+    <div class="rule-modal-shell">
+      <header class="rule-modal-header">
+        <div>
+          <p class="section-kicker">进入审核前请确认</p>
+          <h2 id="rule-modal-title">配置本次任务审核规则</h2>
+          <p id="rule-modal-description">粘贴经理下发的商品资料，选择平台 Prompt，系统将先解析商品事实，再生成本次任务规则。</p>
+        </div>
+        <span class="ai-badge" id="ai-config-badge">正在检查模型</span>
+      </header>
+
+      <form id="rule-config-form" class="rule-config-form" novalidate>
+        <div class="rule-config-grid">
+          <section class="rule-config-panel" aria-labelledby="product-input-title">
+            <div class="panel-heading">
+              <span>01</span>
+              <div>
+                <h3 id="product-input-title">商品与拍摄任务资料</h3>
+                <p>可直接粘贴散乱图文任务单中的文字；AI 识别后会在本栏自动填充结构化结果。</p>
+              </div>
+            </div>
+            <label for="product-raw-text">完整商品信息与拍摄要求 <span aria-hidden="true">*</span></label>
+            <textarea id="product-raw-text" name="raw_product_text" rows="15" required placeholder="例如：商品名称、品牌、规格、配料、整箱数量、赠品、必须出现的字幕、镜头动作、禁止表达……"></textarea>
+            <p class="field-error" id="product-raw-error" role="alert"></p>
+            <label class="document-upload" for="product-file">
+              <span>补充上传商品资料</span>
+              <small>支持 TXT、MD、JSON、CSV、DOCX、PDF，最大 12MB</small>
+              <input id="product-file" name="product_file" type="file" accept=".txt,.md,.json,.csv,.docx,.pdf">
+            </label>
+            <p class="document-file-name" id="product-file-name">未选择附件</p>
+            <div class="parse-targets" aria-label="模型将解析的字段">
+              <span>任务标题</span><span>商品简介</span><span>规格含量</span><span>包装数量</span><span>拍摄镜头</span><span>文件要求</span>
+            </div>
+
+            <section class="product-profile-preview" id="product-profile-preview" aria-labelledby="profile-title" aria-live="polite" hidden>
+              <div class="profile-preview-header">
+                <div>
+                  <span class="profile-eyebrow" id="profile-source">AI 识别结果</span>
+                  <h4 id="profile-title">等待识别商品资料</h4>
+                </div>
+                <span class="profile-status-chip" id="profile-status">待识别</span>
+              </div>
+              <p class="profile-summary" id="profile-summary"></p>
+              <dl class="profile-fact-grid" id="profile-facts"></dl>
+              <div class="profile-section" id="profile-selling-section" hidden>
+                <h5>商品卖点</h5>
+                <ul id="profile-selling-points"></ul>
+              </div>
+              <div class="profile-section" id="shooting-brief-section" hidden>
+                <h5>拍摄与交付要求</h5>
+                <ul id="shooting-brief"></ul>
+              </div>
+              <div class="profile-issues" id="profile-issues" hidden>
+                <h5>提交前需要核对</h5>
+                <ul id="profile-issue-list"></ul>
+              </div>
+              <p class="profile-source-note" id="profile-source-note">字段来自本次资料解析；资料没有提供的内容会保留为“待确认”。</p>
+            </section>
+          </section>
+
+          <section class="rule-config-panel" aria-labelledby="platform-rule-title">
+            <div class="panel-heading">
+              <span>02</span>
+              <div>
+                <h3 id="platform-rule-title">平台与视频审核 Prompt</h3>
+                <p>平台模板是项目推荐标准，不冒充平台官方实时规则，员工可按任务修改。</p>
+              </div>
+            </div>
+            <label for="platform-select">发布平台</label>
+            <select id="platform-select" name="platform_id"></select>
+
+            <details class="prompt-editor" open>
+              <summary>平台专属审核 Prompt</summary>
+              <textarea id="platform-rules" name="platform_rules" rows="8"></textarea>
+            </details>
+            <details class="prompt-editor">
+              <summary>通用视频制作 Prompt</summary>
+              <textarea id="common-rules" name="common_rules" rows="8"></textarea>
+            </details>
+            <label for="custom-rules">本任务补充要求</label>
+            <textarea id="custom-rules" name="custom_rules" rows="4" placeholder="例如：必须在前 5 秒展示赠品正面；结尾保留整箱商品 2 秒。"></textarea>
+          </section>
+        </div>
+
+        <div class="rule-config-footer">
+          <div class="generation-feedback" aria-live="polite">
+            <strong id="generation-stage">等待提交</strong>
+            <p id="generation-message">提交后依次执行：解析商品资料 → 编排规则 → 校验并保存。</p>
+          </div>
+          <div class="rule-config-actions">
+            <button class="secondary-button" id="cancel-rule-config" type="button" hidden>使用当前规则进入审核</button>
+            <button class="secondary-button" id="rule-demo-button" type="button" disabled>一键载入示例</button>
+            <button class="secondary-button" id="use-seed-rules-button" type="button" hidden>使用项目内示例规则继续</button>
+            <button class="primary-button" id="generate-rules-button" type="submit" disabled>AI 识别并生成规则</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <main class="workspace" id="main-content">
+    <aside class="task-sidebar" aria-label="当前任务">
+      <div class="sidebar-heading">
+        <span class="task-state-chip">已领取任务</span>
+        <p class="section-kicker">已分析规则</p>
+        <h1 id="task-title">正在载入任务</h1>
+        <p id="task-id" class="task-id">-</p>
+        <button class="text-button reconfigure-button" id="reconfigure-rules" type="button">重新配置规则</button>
+      </div>
+
+      <div class="task-cover-wrap">
+        <img id="task-cover" class="task-cover" alt="当前任务商品参考图">
+      </div>
+
+      <dl class="fact-list" id="task-facts"></dl>
+
+      <div class="rule-overview">
+        <div class="rule-overview-head">
+          <h2>Agent 审核重点</h2>
+          <span id="rule-count">-</span>
+        </div>
+        <div id="task-rules" class="rule-list"></div>
+      </div>
+
+      <details class="reference-disclosure">
+        <summary>查看全部任务规则</summary>
+        <div id="all-task-rules" class="all-rule-list"></div>
+      </details>
+    </aside>
+
+    <section class="main-panel">
+      <div id="submission-view">
+        <div class="page-heading">
+          <div>
+            <p class="section-kicker">本地预检</p>
+            <h2>上传剪好的成片</h2>
+            <p>系统先拦截确定性错误，再把无法可靠自动判断的内容交给你确认。</p>
+          </div>
+          <ol class="flow-steps" aria-label="使用流程">
+            <li class="is-done">规则已分析</li>
+            <li class="is-current">上传成片</li>
+            <li>按结果修改</li>
+          </ol>
+        </div>
+
+        <div class="error-banner" id="error-banner" role="alert" tabindex="-1" hidden>
+          <strong>本次预检没有完成</strong>
+          <p id="error-message"></p>
+          <button class="text-button" id="dismiss-error" type="button">关闭提示</button>
+        </div>
+
+        <form id="audit-form" novalidate>
+          <section class="form-section" aria-labelledby="video-section-title">
+            <div class="form-section-title">
+              <h3 id="video-section-title">成片文件</h3>
+              <p id="filename-helper">文件名应按任务要求填写。</p>
+            </div>
+            <label class="upload-zone" id="upload-zone" for="video-file">
+              <input id="video-file" name="video" type="file" accept="video/mp4,.mp4" required>
+              <span class="upload-title">选择或拖入 MP4 成片</span>
+              <span class="upload-help">仅在本机处理，演示上限 600MB</span>
+            </label>
+            <div id="file-preview" class="file-preview" hidden>
+              <div>
+                <strong id="file-name">-</strong>
+                <span id="file-meta">正在读取视频信息</span>
+              </div>
+              <button class="text-button" id="remove-file" type="button">移除</button>
+            </div>
+            <p class="field-error" id="video-error" role="alert"></p>
+          </section>
+
+          <section class="form-section note-section" aria-labelledby="note-section-title">
+            <div class="form-section-title">
+              <h3 id="note-section-title">提交备注</h3>
+              <p>选填，可说明本次修改或需要特别关注的地方。</p>
+            </div>
+            <textarea id="employee-note" name="employee_note" rows="3" placeholder="例如：已补充赠品镜头，并重新录制口播。"></textarea>
+          </section>
+
+          <input id="task-id-input" name="task_id" type="hidden">
+          <div class="form-actions">
+            <button class="primary-button" id="submit-button" type="submit">提交并开始审核</button>
+            <button class="secondary-button" id="demo-button" type="button">一键演示完整案例</button>
+            <p id="submission-mode-hint">一键演示会使用任务包内置成片，运行同一套本地预检、动态抽帧和判定链路。</p>
+          </div>
+        </form>
+
+      </div>
+
+      <div class="loading-view" id="loading-view" hidden aria-live="polite" aria-busy="true">
+        <div class="loading-heading">
+          <p class="section-kicker">正在本机处理</p>
+          <h2>分析视频和任务规则</h2>
+          <p id="loading-copy">读取视频规格，生成证据帧，并汇总修改建议。</p>
+        </div>
+        <div class="skeleton skeleton-wide"></div>
+        <div class="skeleton-grid">
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+        </div>
+        <div class="loading-note">较长视频可能需要几十秒，请不要关闭此页面。</div>
+      </div>
+
+      <article class="result-view" id="result-view" hidden aria-labelledby="result-title">
+        <div class="result-toolbar no-print">
+          <button class="text-button back-button" id="back-button" type="button">返回重新上传</button>
+          <button class="secondary-button compact-button" id="print-button" type="button">打印审核结果</button>
+        </div>
+
+        <header class="decision-panel" id="decision-panel">
+          <div>
+            <p class="section-kicker">预检结论</p>
+            <h2 id="result-title">-</h2>
+            <p id="decision-note">-</p>
+          </div>
+          <dl class="summary-counts" aria-label="审核数量汇总">
+            <div><dt>需要修改</dt><dd id="fail-count">0</dd></div>
+          <div><dt>需要确认</dt><dd id="review-count">0</dd><small id="review-count-detail"></small></div>
+            <div><dt>已通过</dt><dd id="pass-count">0</dd></div>
+          </dl>
+        </header>
+
+        <div class="result-source-row">
+          <span class="result-source-badge" id="result-source-badge">正在确认审核来源</span>
+        </div>
+        <div class="result-context" id="result-context"></div>
+
+        <section class="preflight-panel" id="preflight-panel" aria-labelledby="preflight-title">
+          <div>
+            <p class="section-kicker">第一阶段 · 本地预检</p>
+            <h3 id="preflight-title">正在读取预检结论</h3>
+          </div>
+          <div class="preflight-items" id="preflight-items"></div>
+        </section>
+
+        <section class="result-section" id="fail-section">
+          <div class="result-section-heading">
+            <h3>优先修改</h3>
+            <p>这些问题会直接影响提交结果，请处理后重新预检。</p>
+          </div>
+          <div class="check-list" id="fail-list"></div>
+        </section>
+
+        <section class="result-section" id="evidence-review-section">
+          <div class="result-section-heading">
+            <h3>AI 证据辅助复核</h3>
+            <p>系统已完成抽帧、音轨或参考图分析，只需针对现有证据做一次快速确认。</p>
+          </div>
+          <div class="check-list" id="evidence-review-list"></div>
+        </section>
+
+        <section class="result-section manual-review-section" id="manual-review-section">
+          <div class="result-section-heading">
+            <h3>当前无法自动判断</h3>
+            <p>这些项目缺少可靠识别能力或属于主观判断，系统没有伪造 AI 结论。</p>
+          </div>
+          <div class="check-list" id="manual-review-list"></div>
+        </section>
+
+        <details class="pass-disclosure result-section" id="pass-section">
+          <summary><span>查看已通过项目</span><span id="pass-summary-count">0 项</span></summary>
+          <div class="check-list" id="pass-list"></div>
+        </details>
+
+        <section class="evidence-section result-section" id="evidence-section">
+          <div class="result-section-heading">
+            <h3>视频证据</h3>
+            <p>关键帧覆盖全片并优先保留场景差异，用于定位证据，不代替完整观看。</p>
+          </div>
+          <div class="frame-strip" id="frame-strip"></div>
+          <details class="video-disclosure no-print">
+            <summary>需要时展开原视频</summary>
+            <video id="result-video" controls preload="metadata"></video>
+          </details>
+        </section>
+
+        <aside class="honesty-note" id="honesty-note"></aside>
+        <details class="technical-limits" id="technical-limits">
+          <summary>查看当前技术限制</summary>
+          <ul id="technical-limit-list"></ul>
+        </details>
+      </article>
+    </section>
+  </main>
+
+  <footer class="page-footer no-print">
+    <span>所有任务、视频和审核结果均保存在本机项目目录。</span>
+    <span>DeepSeek 仅用于商品资料解析与规则生成，视频预检在本机执行。</span>
+  </footer>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

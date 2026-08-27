@@ -28,6 +28,7 @@
 | LocalASR | 低配置电脑本地中文录音转文字 | 程序链路通过；准确率、断句和连续性实测不达标 | [试错笔记](试错/LocalASR-本地中文录音转文字/) · [项目源码](试错/LocalASR-本地中文录音转文字/project/) · [便携版](https://github.com/fo9c3a/learning-sandbox/releases/tag/localasr-v0.1.0) |
 | SupplyScope | 1688 商品与供应商数据获取 | Demo 闭环及局部页面读取通过；真实完整链路未通过 | [试错笔记](试错/SupplyScope-1688数据获取脚本/) · [项目文件](试错/SupplyScope-1688数据获取脚本/project/) |
 | 1688-agent | 1688 找货源工厂 Electron 自动化 | 仅静态分析，未启动验证 | [试错笔记](试错/1688-agent-1688找货源工厂脚本/) · [静态快照](试错/1688-agent-1688找货源工厂脚本/project/) |
+| VideoAudit | 电商视频完成度审核工作流 | 工程原型完成；MVP 硬门槛未通过，最终评分 69/100 | [失败复盘](试错/VideoAudit-电商视频完成度审核工作流/) · [项目归档](试错/VideoAudit-电商视频完成度审核工作流/project/) |
 
 ## 作品集索引
 

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 2,
+  "id": "vertical-drama-v1",
+  "name": "竖屏短剧高光",
+  "description": "可视化编辑的短剧去重分层模板。",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "main": {
+    "width": 1000,
+    "height": 1120,
+    "y": 400,
+    "fit": "contain",
+    "borderWidth": 8,
+    "borderColor": "#C7F36B",
+    "x": 40
+  },
+  "background": {
+    "mode": "cover",
+    "blur": 18,
+    "brightness": -0.18
+  },
+  "topEffect": {
+    "vignette": true,
+    "noise": 3,
+    "fadeSeconds": 0.25
+  },
+  "audio": {
+    "originalVolume": 1,
+    "musicVolume": 0.14,
+    "loudnessTarget": -16
+  },
+  "encoding": {
+    "codec": "libx264",
+    "crf": 22,
+    "preset": "medium",
+    "audioCodec": "aac",
+    "audioBitrate": "192k"
+  },
+  "overlay": {
+    "mode": "stickers",
+    "count": 0,
+    "size": 180,
+    "positions": []
+  },
+  "title": {
+    "defaultText": "",
+    "x": 0,
+    "y": 0,
+    "width": 1080,
+    "height": 112,
+    "fontSize": 64
+  },
+  "editor": {
+    "origin": "top-left",
+    "layers": [
+      {
+        "id": "background",
+        "type": "background",
+        "label": "底层背景",
+        "x": 0,
+        "y": 0,
+        "width": 1080,
+        "height": 1920
+      },
+      {
+        "id": "main",
+        "type": "main",
+        "label": "原始短剧",
+        "x": 40,
+        "y": 400,
+        "width": 1000,
+        "height": 1120
+      }
+    ]
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 2,
+  "id": "template_3ea8f0e6-99f1-4c4d-8e22-7d2b034f62b0",
+  "name": "短剧去重模板·高位贴纸版",
+  "description": "可视化编辑的短剧去重分层模板。",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "main": {
+    "x": 81,
+    "y": 144,
+    "width": 918,
+    "height": 1632,
+    "fit": "contain",
+    "borderWidth": 0,
+    "borderColor": "#FFFFFF"
+  },
+  "background": {
+    "mode": "cover",
+    "blur": 0,
+    "brightness": 0
+  },
+  "highlight": {
+    "mode": "contiguous"
+  },
+  "overlay": {
+    "mode": "stickers",
+    "count": 3,
+    "size": 176,
+    "positions": [
+      {
+        "x": 94,
+        "y": 124,
+        "width": 176,
+        "height": 172
+      },
+      {
+        "x": 882,
+        "y": 24,
+        "width": 180,
+        "height": 180
+      },
+      {
+        "x": 882,
+        "y": 1716,
+        "width": 180,
+        "height": 180
+      }
+    ]
+  },
+  "title": {
+    "defaultText": "点击链接免费看后续",
+    "x": 0,
+    "y": 8,
+    "width": 1080,
+    "height": 112,
+    "fontSize": 88,
+    "color": "white",
+    "strokeColor": "black",
+    "strokeWidth": 4
+  },
+  "editor": {
+    "origin": "top-left",
+    "layers": [
+      {
+        "id": "background",
+        "type": "background",
+        "label": "底层背景",
+        "x": 0,
+        "y": 0,
+        "width": 1080,
+        "height": 1920
+      },
+      {
+        "id": "main",
+        "type": "main",
+        "label": "原始短剧",
+        "x": 81,
+        "y": 144,
+        "width": 918,
+        "height": 1632
+      },
+      {
+        "id": "sticker-1",
+        "type": "sticker",
+        "label": "贴纸 1",
+        "x": 94,
+        "y": 124,
+        "width": 176,
+        "height": 172
+      },
+      {
+        "id": "sticker-2",
+        "type": "sticker",
+        "label": "贴纸 2",
+        "x": 882,
+        "y": 24,
+        "width": 180,
+        "height": 180
+      },
+      {
+        "id": "sticker-3",
+        "type": "sticker",
+        "label": "贴纸 3",
+        "x": 882,
+        "y": 1716,
+        "width": 180,
+        "height": 180
+      },
+      {
+        "id": "title",
+        "type": "title",
+        "label": "静态文案",
+        "x": 0,
+        "y": 8,
+        "width": 1080,
+        "height": 112,
+        "text": "点击链接免费看后续",
+        "fontSize": 88
+      }
+    ]
+  },
+  "topEffect": {
+    "vignette": false,
+    "noise": 0,
+    "fadeSeconds": 0
+  },
+  "audio": {
+    "originalVolume": 1,
+    "musicVolume": 0.08,
+    "loudnessTarget": -16
+  },
+  "materialPolicy": {
+    "strictMusic": false
+  },
+  "encoding": {
+    "codec": "libx264",
+    "crf": 20,
+    "preset": "fast",
+    "audioCodec": "aac",
+    "audioBitrate": "192k"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "cavalierclaw-portable",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portable, local-first CavalierClaw workbench",
+  "scripts": {
+    "start": "node --no-warnings server.mjs",
+    "check": "node --no-warnings --check server.mjs && for f in src/*.mjs public/*.js scripts/*.mjs; do node --no-warnings --check \"$f\"; done && node --no-warnings --test tests/*.test.mjs",
+    "model:import-qwen": "node --no-warnings scripts/import-qwen-key.mjs"
+  },
+  "engines": {
+    "node": ">=22.5"
+  }
+}

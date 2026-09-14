@@ -1,0 +1,18 @@
+.quick-runner {
+  background: radial-gradient(circle at 90% 0, #c7f36b14, transparent 34%), linear-gradient(145deg, #151d19, #101719);
+  border-color: #394b35;
+  margin-bottom: 18px;
+}
+.quick-runner-grid { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 16px; }
+.quick-runner textarea { min-height: 112px; }
+.template-row { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
+.quick-output {
+  margin-top: 14px; min-height: 62px; max-height: 360px; overflow: auto;
+  border: 1px solid var(--line); background: #0b1012; border-radius: 10px;
+  padding: 13px; white-space: pre-wrap; line-height: 1.65; color: #cbd5d7;
+}
+.quick-output:empty:before { content: "运行结果将在这里显示"; color: #5f6d72; }
+.quick-progress { display: flex; align-items: center; gap: 8px; color: var(--accent); font-size: 11px; margin-top: 10px; }
+.quick-progress[hidden] { display: none; }
+.quick-progress .spinner { width: 14px; height: 14px; margin: 0; }
+@media (max-width: 760px) { .quick-runner-grid { grid-template-columns: 1fr; } }

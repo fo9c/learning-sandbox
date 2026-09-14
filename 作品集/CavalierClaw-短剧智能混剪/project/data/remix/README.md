@@ -5,6 +5,7 @@
 - `overlays/`：PNG/JPG 前景或顶层装饰素材。
 - `music/`：MP3/WAV/M4A 背景音乐。
 - `templates/`：程序化混剪模板 JSON。
+- `reference/`：只用于对照成片效果的样片，不参与随机装配。
 - `outputs/`：最终 MP4 和可复现的渲染清单。
 - `analyses/`：多高光时间配置 `highlight-index.json`（运行后生成）。
 - `assemblies/`：模板与素材的固定装配单（运行后生成）。
@@ -13,11 +14,14 @@
 
 - `inputs/real/demo-drama.mp4`：程序生成的演示原片。
 - `backgrounds/real/demo-background-01.mp4`、`demo-background-02.mp4`：程序生成的固定背景。
+- `backgrounds/real/` 下另外六条哈希命名 MP4：实际背景素材，可由装配流程随机选择。
 - `overlays/stickers/`：六个透明动态 GIF 贴纸。
 - `music/real/demo-music.m4a`、`demo-music-02.m4a`：程序生成的演示音乐。
+- `music/real/bgm_f7e0167.m4a`：实际背景音乐素材。
 - `templates/drama-dedup-v1.json`：1080×1920 可视化短剧去重模板。
+- `reference/111.mp4`：成片构图与分层效果参考样片。
 
-用户自己的原片、背景和音乐应分别放入 `inputs/real/`、`backgrounds/real/` 和 `music/real/`。这些目录以及输出、分析和装配记录都不会提交到 GitHub。
+用户自己的原片、背景和音乐应分别放入 `inputs/real/`、`backgrounds/real/` 和 `music/real/`。除上述明确列出的公开展示文件外，这些目录以及输出、分析和装配记录都不会提交到 GitHub。
 
 `短剧去重模板` 会自动在未剪辑原片中找到连续高光时间窗。原片自带字幕保留在视频画面中，系统不提取、不识别、不生成字幕；只负责裁剪、缩放原片，并叠加独立的静态文案。默认主画面是 918×1632，位于 `x=81, y=144`。背景和贴纸严格去重，BGM 可重复。
 

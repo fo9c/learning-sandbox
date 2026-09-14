@@ -6,7 +6,7 @@
 
 | 项目 | 核心能力 | 可运行状态 | 入口 |
 | --- | --- | --- | --- |
-| CavalierClaw 短剧智能混剪 | 固定素材库、可视化去重模板、多个连续高光识别、批量组装、字体特效和成片质检 | 源码与固定演示素材可在 macOS/Windows/Linux 运行；语义识别需自行配置 Qwen Key | [作品说明](CavalierClaw-短剧智能混剪/) · [项目源码](CavalierClaw-短剧智能混剪/project/) |
+| CavalierClaw 短剧智能混剪 | 固定素材库、可视化去重模板、多个连续高光识别、批量组装、字体特效和成片质检 | 源码附 8 条背景、6 枚贴纸、3 条音乐与成片样片，可在 macOS/Windows/Linux 运行 | [作品说明](CavalierClaw-短剧智能混剪/) · [项目源码](CavalierClaw-短剧智能混剪/project/) |
 
 ## 迁移记录
 

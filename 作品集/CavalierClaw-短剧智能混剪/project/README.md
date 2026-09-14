@@ -38,10 +38,15 @@ npm start
 data/remix/inputs/real/demo-drama.mp4
 data/remix/backgrounds/real/demo-background-01.mp4
 data/remix/backgrounds/real/demo-background-02.mp4
+data/remix/backgrounds/real/*.mp4
 data/remix/overlays/stickers/*.gif
 data/remix/music/real/demo-music*.m4a
+data/remix/music/real/bgm_f7e0167.m4a
 data/remix/templates/*.json
+data/remix/reference/111.mp4
 ```
+
+其中 `reference/111.mp4` 是成片效果参考，不参与素材库随机抽取；实际装配素材位于 `backgrounds/real/`、`overlays/stickers/` 和 `music/real/`。
 
 启动后进入主页：
 
@@ -78,8 +83,8 @@ npm run check
 | 项目 | 作品集仓库版 | 本地便携版 |
 | --- | --- | --- |
 | 产品源码 | 完整 | 完整 |
-| 固定演示素材和布局模板 | 包含 | 包含 |
-| 本地数据库、密钥、日志、历史成片 | 不包含 | 保存在本地目录 |
+| 固定演示素材、展示素材、成片样片和布局模板 | 包含 | 包含 |
+| 本地数据库、密钥、日志、整批历史成片 | 不包含 | 保存在本地目录 |
 | Windows Node/Python/FFmpeg/浏览器运行时 | 不包含，使用系统环境 | 本地便携包中可集成 |
 | 用户真实原片 | 不包含 | 用户自行放入 |
 

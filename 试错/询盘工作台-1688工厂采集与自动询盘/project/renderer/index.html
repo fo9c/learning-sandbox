@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'">
+  <title>询盘工作台</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="window-drag-region" aria-hidden="true"></div>
+<svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 21V10l6 3V8l7 4V3h4l1 18H3Z"/><path d="M7 17h1m4 0h1m4 0h1"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-history" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7m2-4v5l3 2"/></symbol>
+<symbol id="i-message" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H3l1.5-5A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 10h8M8 14h5"/></symbol>
+<symbol id="i-browser" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 6.1a8 8 0 0 1 13.6 4M4.3 13.9a8 8 0 0 0 13.6 4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 20h18V7H11L9 4H3v16Z"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><path d="m8 5 7 7-7 7"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="m16 3 5 5-12 12H4v-5L16 3ZM13 6l5 5"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12S5 5 12 5s10 7 10 7-3 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 4-4 7-8 9-4-2-8-5-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="m3 7 9-4 9 4v11l-9 4-9-4V7Zm0 0 9 4 9-4M12 11v11M7 5l9 4"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+</defs></svg>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-symbol"><svg><use href="#i-factory"/></svg></span><div>询盘工作台<small>FACTORY CONNECT</small></div></div>
+    <div class="sidebar-label">工作空间</div>
+    <nav aria-label="主导航">
+      <button class="nav-item active" data-view="discovery"><svg><use href="#i-search"/></svg><span>商家采集</span><span class="nav-dot"></span></button>
+      <button class="nav-item" data-view="task"><svg><use href="#i-grid"/></svg><span>候选查找任务</span><span class="nav-dot"></span></button>
+      <button class="nav-item" data-view="records"><svg><use href="#i-history"/></svg><span>联系记录</span><span class="nav-count" id="nav-record-count">0</span></button>
+      <button class="nav-item" data-view="templates"><svg><use href="#i-message"/></svg><span>话术管理</span></button>
+    </nav>
+    <div class="sidebar-spacer"></div>
+    <div class="browser-mini">
+      <span class="mini-icon"><svg><use href="#i-browser"/></svg></span>
+      <strong>专属工作浏览器</strong>
+      <p>查找任务在后台运行<br>登录或验证时再显示页面</p>
+      <button class="browser-link" data-action="open-browser"><span data-browser-open-label>显示浏览器</span><svg><use href="#i-arrow"/></svg></button>
+    </div>
+    <button class="data-button" data-action="reveal-data"><svg><use href="#i-folder"/></svg>本地数据目录<svg class="small"><use href="#i-chevron"/></svg></button>
+    <div class="sidebar-bottom"><span class="local-dot"></span>本地运行<span id="app-version"></span></div>
+  </aside>
+  <main class="main">
+    <header class="page-heading"><div><div class="eyebrow">1688 · 找工厂</div><h1 id="page-title">先找到商家，再核对聊天入口<span class="edition">只读验证</span></h1><p id="page-subtitle">采集当前页的真实商家与链接，自动发送已关闭。</p></div><div class="header-mark"><span class="local-dot"></span>独立浏览器 · CDP</div></header>
+    <section class="login-panel" aria-label="1688 登录状态">
+      <div class="account-avatar">1688</div><div class="account-info"><div class="account-title">1688 账号 <span id="login-badge" class="badge neutral">尚未检测</span><span id="browser-status" class="browser-status">浏览器尚未启动</span></div><p id="login-detail">点击「官网登录」，在 1688 官网顶部登录，完成后自动检测。</p></div>
+      <div class="login-actions"><button id="login-button" class="button primary compact" data-action="login"><svg><use href="#i-browser"/></svg><span id="login-button-label">官网登录</span></button><button id="check-login-button" class="button outline compact" data-action="check-login" title="读取当前 1688 页面的登录状态，不刷新网页，也不重新登录"><svg><use href="#i-refresh"/></svg><span id="check-login-label">检测登录</span></button><button class="button ghost compact" data-action="open-browser"><svg><use href="#i-browser"/></svg><span id="browser-open-label" data-browser-open-label>显示浏览器</span></button><button id="hide-browser-button" class="button ghost compact" data-action="hide-browser" title="隐藏浏览器窗口，后台任务继续运行" hidden>隐藏窗口</button></div>
+    </section>
+
+    <section class="view active" id="view-discovery">
+      <section class="card discovery-intro">
+        <div><span class="badge success">本版不自动发送消息</span><h2>从当前列表开始</h2><p>在内置浏览器里搜索品类、选好地区，等列表显示后采集当前一页。</p></div>
+        <div class="discovery-actions"><button id="open-factory-search" class="button outline" data-discovery-action="openFactorySearch"><svg><use href="#i-browser"/></svg>打开找工厂</button><button id="collect-current-page" class="button primary" data-discovery-action="collectCurrentPage"><svg><use href="#i-download"/></svg>采集当前页</button></div>
+      </section>
+      <p class="discovery-note">本页采集保留网页上的地区原文，不按任务表单自动筛选；列表出来后，可逐家获取并核对聊天链接。</p>
+      <div id="discovery-error" class="form-error" role="alert" hidden></div>
+      <section class="card discovery-results">
+        <div class="card-heading"><div><h2>当前页商家 <span id="capture-count" class="muted">0 家</span></h2><p id="capture-summary">尚未采集。请先在内置浏览器中打开商家列表。</p></div><button id="export-capture" class="button outline compact" data-discovery-action="exportCapture" disabled><svg><use href="#i-download"/></svg>导出本页 CSV</button></div>
+        <div id="capture-source" class="capture-source" hidden></div>
+        <div id="capture-records"></div>
+      </section>
+    </section>
+
+    <section class="view" id="view-task">
+      <div class="task-layout">
+        <section class="card config-card">
+          <div class="card-heading"><div><h2>查找候选商家</h2><p>按查询条件收集列表，逐家核对聊天入口</p></div><span class="step-badge">01</span></div>
+          <form id="task-form" novalidate>
+            <fieldset id="config-fields">
+            <div class="field"><label for="keyword">采购品类 / 关键词 <span class="required">*</span></label><div class="input-icon"><svg><use href="#i-search"/></svg><input id="keyword" name="keyword" placeholder="例如：按动笔、收纳盒" maxlength="80" required autocomplete="off"></div><div class="keyword-suggestions"><button type="button" data-keyword="按动笔">按动笔</button><button type="button" data-keyword="饰品配件">饰品配件</button><button type="button" data-keyword="家居收纳">家居收纳</button></div></div>
+            <div class="field"><label for="province">目标地区 <span class="muted">查询条件</span></label><div class="field-row"><select id="province" aria-label="省份"></select><input id="city" list="cities" placeholder="全部城市" aria-label="城市" autocomplete="off" maxlength="30"><datalist id="cities"></datalist></div><p class="field-help">商家所在地区以网页原文为准，可能与目标地区不同。</p></div>
+            <div class="field"><div class="label-row"><label for="template">询盘话术</label><button type="button" class="text-button" data-view="templates">管理话术<svg><use href="#i-chevron"/></svg></button></div><select id="template" aria-label="话术模板"><option value="">自定义话术</option></select><textarea id="message" rows="5" maxlength="500" placeholder="填写想发送给商家的内容。可使用下方变量，让每条询盘更贴合商家。"></textarea><div class="message-meta"><div class="variable-buttons"><button type="button" data-variable="{{商家名称}}">+ 商家名称</button><button type="button" data-variable="{{品类}}">+ 品类</button></div><span id="message-length">0 / 500</span></div></div>
+            <div class="field-row settings-row"><div class="field"><label for="limit">本次商家数量</label><div class="input-unit"><input id="limit" type="number" value="10" min="1" max="500" step="1"><span>家</span></div></div><div class="field"><label for="interval">发送间隔</label><div class="input-unit"><input id="interval" type="number" value="30" min="10" max="300" step="1"><span>秒</span></div></div></div>
+            <div class="field-help pagination-note"><svg><use href="#i-info"/></svg><span>超过 10 家时自动继续翻页查找</span></div>
+            <label class="checkbox-row"><input id="skip-contacted" type="checkbox" checked><span>跳过已联系的商家</span><span class="muted">跨任务去重</span></label>
+            </fieldset>
+            <div class="mode-selector" role="group" aria-label="执行方式"><label><input type="radio" name="mode" value="preview" checked><span><svg><use href="#i-search"/></svg>查找候选商家</span></label><label><input type="radio" name="mode" value="send" disabled><span><svg><use href="#i-message"/></svg>自动发送已关闭</span></label></div>
+            <p class="mode-description" id="mode-description">条件尚未核对时也会保留候选，并标明缺失条件。全程不发送消息。</p>
+            <div id="form-error" class="form-error" role="alert" hidden></div>
+            <button id="start-task" type="submit" class="button primary start-button"><svg><use href="#i-play"/></svg><span>开始查找</span><svg class="end-icon"><use href="#i-arrow"/></svg></button>
+          </form>
+        </section>
+        <div class="workspace-column">
+          <section class="card progress-card">
+            <div class="card-heading"><div><div class="title-with-badge"><h2>任务概览</h2><span id="task-badge" class="badge neutral">待开始</span></div><p id="task-description">创建任务后，可在这里查看实时进度</p></div><span class="subtle-icon"><svg><use href="#i-factory"/></svg></span></div>
+            <div class="metrics"><div><span>已采集候选</span><strong id="metric-processed">0<small> / 0</small></strong></div><div><span id="metric-secondary-label">条件待核对</span><strong id="metric-sent" class="orange">0</strong></div><div><span>跳过 / 异常</span><strong id="metric-other">0<small> / 0</small></strong></div></div>
+            <div class="progress-track"><div id="task-progress"></div></div>
+            <div class="progress-detail"><span id="task-phase"><span class="status-dot"></span>等待开始</span><span id="task-page">自动分页</span></div>
+            <div id="task-filter-warning" class="task-filter-warning" role="status" hidden></div>
+            <div class="task-alert" id="task-alert" hidden><svg><use href="#i-info"/></svg><span></span><button class="text-button" data-action="open-browser">查看页面</button></div>
+            <div class="task-controls" id="task-controls" hidden><button id="pause-task" class="button outline compact"><svg><use href="#i-pause"/></svg>暂停任务</button><button id="resume-task" class="button primary compact" hidden><svg><use href="#i-play"/></svg>继续任务</button><button id="stop-task" class="button ghost compact"><svg><use href="#i-stop"/></svg>结束任务</button></div>
+          </section>
+          <section class="card results-card">
+            <div class="card-heading"><div><h2>本次候选商家</h2><p id="results-subtitle">保留实际地区与条件核对状态</p></div><button class="text-button" data-view="records">全部记录<svg><use href="#i-chevron"/></svg></button></div>
+            <div id="task-records"></div>
+          </section>
+          <section class="activity-panel"><div class="activity-title"><span class="status-dot"></span>运行动态<button class="text-button" id="toggle-logs" aria-expanded="false">展开<svg><use href="#i-chevron"/></svg></button></div><div id="latest-log" class="latest-log">工作台已就绪，等待新任务。</div><div id="log-list" class="log-list" hidden></div></section>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-records">
+      <div class="record-stats"><div class="card"><span>商家记录</span><strong id="history-total">0</strong></div><div class="card"><span>页面已出现消息</span><strong id="history-sent">0</strong></div><div class="card"><span>已采集</span><strong id="history-collected">0</strong></div><div class="card"><span>待核实 / 异常</span><strong id="history-errors">0</strong></div></div>
+      <section class="card history-card"><div class="card-heading"><div><h2>全部联系记录</h2><p>商家、话术与执行结果，保存在本机</p></div><button id="export-records" class="button outline compact"><svg><use href="#i-download"/></svg>导出 CSV</button></div><div class="table-toolbar"><div class="input-icon"><svg><use href="#i-search"/></svg><input id="record-search" placeholder="搜索商家、地区或消息" aria-label="搜索记录"></div><select id="record-status" aria-label="筛选记录状态"><option value="all">全部状态</option><option value="sent">页面已出现消息</option><option value="collected">已采集</option><option value="unconfirmed">发送待核实</option><option value="failed">异常</option><option value="skipped">已跳过</option></select></div><div id="history-records"></div><div class="table-footer"><span id="history-count-label">共 0 条记录</span><span>消息出现 ≠ 对方已读</span></div></section>
+    </section>
+
+    <section class="view" id="view-templates"><div class="section-toolbar"><p>把常用的开场白，变成随时可用的询盘话术。</p><button id="new-template" class="button primary compact"><svg><use href="#i-plus"/></svg>新建话术</button></div><div id="template-grid" class="template-grid"></div><div class="template-tip"><svg><use href="#i-info"/></svg><p><strong>让话术带一点专属感</strong><br><code>{{商家名称}}</code> 会替换为当前商家名称，<code>{{品类}}</code> 会替换为任务关键词。发送前可查看本次话术。</p></div></section>
+    <footer class="page-footer"><span>询盘工作台</span><span>只读验证版 · 商家列表与聊天入口</span></footer>
+  </main>
+</div>
+<div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+<dialog id="review-dialog" class="modal"><form method="dialog"><button class="modal-close icon-button" aria-label="关闭"><svg><use href="#i-close"/></svg></button></form><span class="modal-icon"><svg><use href="#i-message"/></svg></span><h2>确认本次询盘</h2><p class="modal-subtitle">将向以下范围内的商家，逐条发送你的话术。</p><div id="review-summary" class="review-summary"></div><label class="preview-label">消息预览 <span>商家名称将在执行时替换</span></label><div id="review-message" class="message-preview"></div><p class="review-note">如果出现登录或安全验证，任务会暂停，等待你在浏览器处理。</p><div class="modal-actions"><button class="button outline" data-close="review-dialog">返回编辑</button><button id="confirm-start" class="button primary"><svg><use href="#i-play"/></svg>确认并开始发送</button></div></dialog>
+<dialog id="template-dialog" class="modal"><form method="dialog"><button class="modal-close icon-button" aria-label="关闭"><svg><use href="#i-close"/></svg></button></form><h2 id="template-dialog-title">新建话术</h2><p class="modal-subtitle">保存常用的询盘内容，在任务中一键选用。</p><form id="template-form"><div class="field"><label for="template-name">话术名称</label><input id="template-name" maxlength="40" placeholder="例如：日常采购询价" required></div><div class="field"><label for="template-message">话术内容</label><textarea id="template-message" rows="8" maxlength="500" placeholder="你好，我们正在寻找 {{品类}} 的合作工厂……" required></textarea><p class="field-help">支持 {{商家名称}} 与 {{品类}}，最多 500 字</p></div><div class="modal-actions"><button type="button" class="button outline" data-close="template-dialog">取消</button><button id="save-template" type="submit" class="button primary">保存话术</button></div></form></dialog>
+<dialog id="record-dialog" class="modal record-modal"><form method="dialog"><button class="modal-close icon-button" aria-label="关闭"><svg><use href="#i-close"/></svg></button></form><h2>商家记录</h2><div id="record-detail"></div><div id="record-action-error" class="form-error" role="alert" hidden></div><div class="modal-actions"><button class="button outline" data-close="record-dialog">关闭</button></div></dialog>
+<script src="app.js"></script>
+</body>
+</html>

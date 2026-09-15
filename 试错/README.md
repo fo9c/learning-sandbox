@@ -4,6 +4,7 @@
 
 | 项目目录 | 内容 | 当前结论 |
 | --- | --- | --- |
+| [询盘工作台](询盘工作台-1688工厂采集与自动询盘/) | macOS Apple Silicon、Electron 内置浏览器与 CDP 工厂采集原型 | 仅采集可用；聊天入口与自动发送未闭环，保留可见性/跳转问题及 RPA 备选路线复盘 |
 | [LocalASR-本地中文录音转文字](LocalASR-本地中文录音转文字/) | `faster-whisper small` 在普通 Windows 电脑上的离线中文转写 | 链路可运行，但准确率、断句和连续性不达标 |
 | [SupplyScope-1688数据获取脚本](SupplyScope-1688数据获取脚本/) | 自研 Playwright、FastAPI 与 React 桌面信息台 | 局部读取可行，真实完整链路未通过 |
 | [1688 找货源工厂工具](1688-agent-1688找货源工厂脚本/) | `win-unpacked` Electron 找货源自动化样本静态分析 | 未启动验证，仅能证明代码意图 |

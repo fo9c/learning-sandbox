@@ -1,0 +1,11 @@
+node_modules/
+release/
+.runtime/
+artifacts/
+data/
+*.log
+*.db
+*.sqlite*
+.env
+.env.*
+.DS_Store

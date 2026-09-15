@@ -1,0 +1,56 @@
+{
+  "name": "factory-inquiry",
+  "version": "0.1.6",
+  "description": "1688 找工厂询盘工作台 — 内置可见浏览器的本地桌面初版",
+  "main": "src/main.cjs",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.cjs",
+    "test:desktop": "electron scripts/desktop-smoke.cjs",
+    "test:login": "electron scripts/login-regression.cjs",
+    "build:icon": "electron scripts/build-icon.cjs",
+    "pack:mac": "electron-builder --mac dir --arm64",
+    "dist:mac": "electron-builder --mac zip --arm64",
+    "test:background": "electron scripts/background-regression.cjs",
+    "test:login-monitor": "electron scripts/login-monitor-regression.cjs",
+    "test:contact": "electron scripts/contact-regression.cjs"
+  },
+  "dependencies": {
+    "iconv-lite": "^0.7.0"
+  },
+  "devDependencies": {
+    "electron": "44.0.0",
+    "electron-builder": "^26.0.12",
+    "jsdom": "^26.1.0"
+  },
+  "build": {
+    "appId": "cn.local.factory-inquiry",
+    "productName": "询盘工作台",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/**/*",
+      "renderer/**/*",
+      "package.json",
+      "README.md"
+    ],
+    "asar": true,
+    "electronDist": "node_modules/electron/dist",
+    "mac": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "category": "public.app-category.business",
+      "identity": null
+    },
+    "artifactName": "FactoryInquiry-${version}-mac-${arch}.${ext}"
+  }
+}

@@ -1,0 +1,10 @@
+import {build} from 'esbuild';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {dirname,resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=dirname(fileURLToPath(import.meta.url)),out=resolve(root,'../output/现货库存预警独立页面');
+await mkdir(out+'/assets',{recursive:true});
+await build({absWorkingDir:root,entryPoints:{stock:'stock-page.jsx'},bundle:true,minify:true,outdir:out+'/assets',entryNames:'[name]',platform:'browser',target:['chrome110','safari16'],jsx:'automatic',legalComments:'eof'});
+const version=Date.now().toString(36);
+const html=(await readFile(root+'/stock.html','utf8')).replace(/assets\/stock\.(css|js)/g,'$&?v='+version);
+await writeFile(out+'/index.html',html);console.log(out);

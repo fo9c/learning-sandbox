@@ -1,0 +1,219 @@
+{
+  "version": "2026-09-15.1",
+  "generatedAt": "2026-09-15",
+  "scope": "中国大陆31个省级地区，以及台湾、香港、澳门；供地址选择使用的离线数据快照",
+  "source": "@vant/area-data@2.2.0 + china-division@2.7.0 台湾补充",
+  "sources": [
+    {
+      "package": "@vant/area-data",
+      "version": "2.2.0",
+      "releasedAt": "2026-08-30",
+      "license": "MIT",
+      "repository": "https://github.com/vant-ui/vant/tree/main/packages/vant-area-data",
+      "tarball": "https://registry.npmjs.org/@vant/area-data/-/area-data-2.2.0.tgz",
+      "tarballSha1": "381b00b0a6eac2db1daf2a424f42b2ff564cb131",
+      "localFile": "sources/vant-area-data-2.2.0.json",
+      "coverage": "大陆、香港、澳门，以及台湾的金门县/连江县",
+      "localSha256": "df0bb5db0d34acc754a3e3b883bccb406b3234c937009ff4167521831ecc7aa4"
+    },
+    {
+      "package": "china-division",
+      "version": "2.7.0",
+      "license": "WTFPL-2.0 (distributed LICENSE)",
+      "repository": "https://github.com/modood/Administrative-divisions-of-China",
+      "tarball": "https://registry.npmjs.org/china-division/-/china-division-2.7.0.tgz",
+      "tarballSha1": "4060a4d243be66c7833dea64a48a4038f3e53e74",
+      "localFile": "sources/china-division-2.7.0-HK-MO-TW.json",
+      "coverage": "台湾20县市358乡镇市区；该补充文件未注明单独的采集截止日期",
+      "localSha256": "546616aa6ec7239d9bcf02cb063539652604162b1ab74ef65293537c54ea3534"
+    }
+  ],
+  "counts": {
+    "provinces": 34,
+    "cities": 368,
+    "districts": 3248,
+    "byProvince": {
+      "北京市": {
+        "cities": 1,
+        "districts": 16
+      },
+      "天津市": {
+        "cities": 1,
+        "districts": 16
+      },
+      "河北省": {
+        "cities": 11,
+        "districts": 167
+      },
+      "山西省": {
+        "cities": 11,
+        "districts": 117
+      },
+      "内蒙古自治区": {
+        "cities": 12,
+        "districts": 103
+      },
+      "辽宁省": {
+        "cities": 14,
+        "districts": 100
+      },
+      "吉林省": {
+        "cities": 9,
+        "districts": 60
+      },
+      "黑龙江省": {
+        "cities": 13,
+        "districts": 125
+      },
+      "上海市": {
+        "cities": 1,
+        "districts": 16
+      },
+      "江苏省": {
+        "cities": 13,
+        "districts": 97
+      },
+      "浙江省": {
+        "cities": 11,
+        "districts": 90
+      },
+      "安徽省": {
+        "cities": 16,
+        "districts": 104
+      },
+      "福建省": {
+        "cities": 9,
+        "districts": 85
+      },
+      "江西省": {
+        "cities": 11,
+        "districts": 100
+      },
+      "山东省": {
+        "cities": 16,
+        "districts": 137
+      },
+      "河南省": {
+        "cities": 18,
+        "districts": 157
+      },
+      "湖北省": {
+        "cities": 14,
+        "districts": 103
+      },
+      "湖南省": {
+        "cities": 14,
+        "districts": 122
+      },
+      "广东省": {
+        "cities": 21,
+        "districts": 122
+      },
+      "广西壮族自治区": {
+        "cities": 14,
+        "districts": 111
+      },
+      "海南省": {
+        "cities": 5,
+        "districts": 25
+      },
+      "重庆市": {
+        "cities": 1,
+        "districts": 37
+      },
+      "四川省": {
+        "cities": 21,
+        "districts": 183
+      },
+      "贵州省": {
+        "cities": 9,
+        "districts": 88
+      },
+      "云南省": {
+        "cities": 16,
+        "districts": 129
+      },
+      "西藏自治区": {
+        "cities": 7,
+        "districts": 74
+      },
+      "陕西省": {
+        "cities": 10,
+        "districts": 107
+      },
+      "甘肃省": {
+        "cities": 14,
+        "districts": 86
+      },
+      "青海省": {
+        "cities": 8,
+        "districts": 45
+      },
+      "宁夏回族自治区": {
+        "cities": 5,
+        "districts": 22
+      },
+      "新疆维吾尔自治区": {
+        "cities": 15,
+        "districts": 110
+      },
+      "台湾省": {
+        "cities": 22,
+        "districts": 368
+      },
+      "香港特别行政区": {
+        "cities": 3,
+        "districts": 18
+      },
+      "澳门特别行政区": {
+        "cities": 2,
+        "districts": 8
+      }
+    }
+  },
+  "noCountyCities": [
+    {
+      "province": "广东省",
+      "city": "东莞市"
+    },
+    {
+      "province": "广东省",
+      "city": "中山市"
+    },
+    {
+      "province": "海南省",
+      "city": "儋州市"
+    },
+    {
+      "province": "甘肃省",
+      "city": "嘉峪关市"
+    }
+  ],
+  "directAdminGroups": [
+    {
+      "province": "河南省",
+      "city": "省直辖县"
+    },
+    {
+      "province": "湖北省",
+      "city": "省直辖县"
+    },
+    {
+      "province": "海南省",
+      "city": "省直辖县"
+    },
+    {
+      "province": "新疆维吾尔自治区",
+      "city": "自治区直辖县级行政区划"
+    }
+  ],
+  "excludedCount": 207,
+  "notes": [
+    "这是固定开源数据版本的地址选项，不是实时官方行政区划名录；数据包发布日期不等于每个地名的核验日期。",
+    "四个直辖市统一为同名市级选项，重庆的区和县合并到重庆市；源数据的省/自治区直辖县级分组全部保留。",
+    "东莞、中山、儋州、嘉峪关没有县级区划，区县数组为空；详细乡镇、街道请填在详细地址，不能虚构区县。",
+    "剔除源数据中的其他/市辖区占位、统计功能区及无县级城市的乡镇街道；排除清单存于 region-exclusions.json。",
+    "台湾按22县市、368乡镇市区保留；香港按香港岛/九龙/新界地址分组；澳门按半岛/离岛分组，包含7堂区及路氹填海区，均不等同于大陆三级行政层级。",
+    "历史业务记录保持原文；本数据构建不会修改客户或供应商记录。"
+  ]
+}

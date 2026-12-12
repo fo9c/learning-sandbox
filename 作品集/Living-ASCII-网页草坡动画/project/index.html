@@ -7,48 +7,126 @@
   <title>风过山脊 · Living ASCII</title>
   <link rel="icon" href="data:,">
   <style>
-    :root { color-scheme: dark; background:#000 }
-    body { margin:0 }
-    h1 { position:absolute; width:1px; height:1px; margin:0; overflow:hidden; clip-path:inset(50%) }
+    :root { color-scheme:dark; background:#000; font:15px system-ui,sans-serif;
+      --bottom:max(14px, env(safe-area-inset-bottom), calc(50dvh - 21.44vw - 78px)) }
+    body,h1,p { margin:0 }
+    h1 { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
     living-ascii { display:block; width:100%; height:100vh; height:100dvh }
-    button { position:fixed; inset:auto max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) auto;
-      color:#fff; background:#10120f; border:1px solid #73776d; border-radius:4px;
-      font:14px system-ui,sans-serif; cursor:pointer; min-height:44px; padding-inline:16px; touch-action:manipulation; -webkit-tap-highlight-color:#b3d25955 }
-    button:hover,button:active { color:#d1ed87; background:#273020 }
-    button:focus-visible { outline:2px solid #d1ed87; outline-offset:2px }
-    #status { margin:0 }
-    #status:not(:empty),noscript { position:fixed; bottom:max(16px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%);
-      width:min(80vw,38rem); padding:12px; margin:0; background:#10120f; color:#fff; font:15px/1.6 system-ui,sans-serif }
+    .controls { position:fixed; bottom:var(--bottom,14px); inset-inline:0; margin:auto; display:flex;
+      align-items:center; width:fit-content; padding:4px; border:1px solid #404341; background:#111313;
+      border-radius:32px; box-shadow:0 3px 18px #0005 }
+    nav { display:flex }
+    a,button { display:flex; justify-content:center; align-items:center; min-height:44px; box-sizing:border-box;
+      border:0; cursor:pointer; border-radius:24px; background:transparent; color:#c3c8c5;
+      text-decoration:none; touch-action:manipulation; -webkit-tap-highlight-color:#ddf1a144 }
+    a { padding:0 16px; font:14px ui-monospace,monospace; letter-spacing:-.025em }
+    small { color:#949b96; font-size:12px; margin-right:8px }
+    a:hover,button:enabled:hover { background:#303532; color:#fff }
+    a[aria-current] { color:#111513; background:#f4f6f2 }
+    a[aria-current] small { color:#515850 }
+    :is(a,button):focus-visible { outline:3px solid #d5ed74; outline-offset:2px }
+    button { width:44px; margin-left:4px }
+    button:disabled { opacity:.45; cursor:default }
+    .cn,button[data-paused] .pause,button:not([data-paused]) .play { display:none }
+    #status:not(:empty),noscript { position:fixed; bottom:calc(var(--bottom,14px) + 64px); inset-inline:0;
+      width:fit-content; max-width:80vw; margin:auto; padding:8px 12px; background:#10120f; color:#fff; line-height:1.6 }
+    @media(max-width:780px) {
+      a { padding:0 clamp(4px,1.8vw,14px); font:14px system-ui,sans-serif }
+      .en { display:none }
+      .cn { display:block }
+    }
+    @media(max-width:460px) {
+      small { display:none }
+      a { font-size:clamp(12px,3.5vw,14px); padding-inline:clamp(3px,1.6vw,7px) }
+    }
+    @media(max-width:300px) {
+      nav { display:grid; grid-template-columns:repeat(2,1fr) }
+    }
     @media(pointer:fine) { html { overscroll-behavior:none } }
   </style>
 </head>
 <body>
-  <main aria-label="层叠山脊">
+  <main>
     <h1>风过山脊</h1>
-    <living-ascii id="grass" scene="ridges" resolution="3060" wind="right" light="upper-left" amp="0.6" glare="0" loop="16" fps="24" fetchpriority="high"
-      role="img" aria-label="黄绿色的细小笔画沿着两侧山坡向右摆动，光影掠过幽暗的谷底。"></living-ascii>
-    <button id="toggle" type="button" aria-controls="grass" hidden>暂停动画</button>
+    <living-ascii id="grass" scene="ridges" resolution="3060" density="1" wind="right" light="upper-left"
+      amp="0.6" glare="0" loop="16" fps="24" fetchpriority="high" role="img" aria-label="层叠山脊"></living-ascii>
+    <div class="controls">
+      <nav aria-label="切换场景">
+        <a href="?scene=hills" data-scene="hills"><small>01</small><span class="en" lang="en">Backlit Hills</span><span class="cn">逆光草坡</span></a>
+        <a href="?scene=valley" data-scene="valley"><small>02</small><span class="en" lang="en">Wind Valley</span><span class="cn">风吹草谷</span></a>
+        <a href="?scene=ridges" data-scene="ridges"><small>03</small><span class="en" lang="en">Layered Ridges</span><span class="cn">层叠山脊</span></a>
+        <a href="?scene=basin" data-scene="basin"><small>04</small><span class="en" lang="en">Basin Glow</span><span class="cn">深谷微光</span></a>
+      </nav>
+      <button id="toggle" disabled type="button" aria-controls="grass" aria-label="播放动画" data-paused>
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+          <path class="play" d="M4 2 16 9 4 16Z"/>
+          <path class="pause" d="M4 2h3v14H4zm7 0h3v14h-3z"/>
+        </svg>
+      </button>
+    </div>
     <p id="status" role="status"></p>
-    <noscript>请启用 JavaScript，或打开作品目录中的 ridges.png 查看静帧。</noscript>
+    <noscript>请启用 JavaScript，或在作品目录查看四张静帧。</noscript>
   </main>
-  <script src="./living-ascii.js"></script>
   <script>
     const grass = document.querySelector('#grass');
     const toggle = document.querySelector('#toggle');
     const notice = document.querySelector('#status');
-    function sync() {
-      toggle.hidden = !grass.ready;
-      toggle.textContent = grass.paused ? '播放动画' : '暂停动画';
-      if (grass.ready) notice.textContent = '';
+    const links = [...document.querySelectorAll('[data-scene]')];
+    const descriptions = {
+      hills: '逆光勾勒出草坡的细亮边缘，草叶随风向右摆动。',
+      valley: '风掠过黄绿色的草谷，明暗交替的草纹随之起伏。',
+      ridges: '细小的笔画沿着两侧山坡向右摆动，光影掠过幽暗的谷底。',
+      basin: '微光从深色山谷间透出，沿坡面的笔画轻轻移动。'
+    };
+    function selectScene() {
+      const param = new URL(location.href).searchParams.get('scene');
+      const scene = links.some(link => link.dataset.scene === param) ? param : 'ridges';
+      for (const link of links) {
+        if (link.dataset.scene === scene) {
+          link.setAttribute('aria-current', 'page');
+          document.title = link.querySelector('.cn').textContent + ' · 风过山脊';
+        } else link.removeAttribute('aria-current');
+      }
+      grass.setAttribute('aria-label', descriptions[scene]);
+      grass.setAttribute('scene', scene);
     }
+    for (const link of links) link.addEventListener('click', event => {
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (link.hasAttribute('aria-current')) return;
+      history.pushState(null, '', link.href);
+      selectScene();
+    });
+    addEventListener('popstate', selectScene);
+    function sync() {
+      toggle.disabled = !grass.ready;
+      toggle.toggleAttribute('data-paused', grass.paused);
+      toggle.title = grass.paused ? '播放动画' : '暂停动画';
+      toggle.setAttribute('aria-label', toggle.title);
+    }
+    let loading;
+    grass.addEventListener('loading', () => {
+      clearTimeout(loading);
+      notice.textContent = '';
+      loading = setTimeout(() => { notice.textContent = '正在加载画面…'; }, 450);
+      sync();
+    });
+    grass.addEventListener('ready', () => {
+      clearTimeout(loading);
+      notice.textContent = '';
+      sync();
+    });
     grass.addEventListener('fallback', event => {
+      clearTimeout(loading);
       notice.textContent = event.detail.reason === 'image' || location.protocol === 'file:'
         ? '素材加载失败。请在 project 目录启动本地 HTTP 服务，再通过浏览器访问。'
         : '动画暂时不可用。请在支持 WebGL 2 的浏览器中启用硬件加速后刷新。';
+      sync();
     });
-    for (const type of ['ready','fallback','playstate']) grass.addEventListener(type, sync);
+    grass.addEventListener('playstate', sync);
     toggle.addEventListener('click', () => grass.paused ? grass.play() : grass.pause());
-    sync();
+    selectScene();
   </script>
+  <script src="./living-ascii.js"></script>
 </body>
 </html>

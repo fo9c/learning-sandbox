@@ -1,0 +1,151 @@
+.access-page { --access-ink: #263448; --access-muted: #7a8799; }
+.access-role-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-bottom:24px; }
+.access-role-card { background:#ffffffec; border:1px solid #dfe6ef; border-radius:13px; padding:23px; }
+.access-role-card-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:19px; }
+.access-role-icon { width:43px; height:43px; display:grid; place-items:center; border-radius:11px; background:#edf4ff; color:#3168c9; }
+.access-role-card.admin .access-role-icon { background:#263a5a; color:#fff; }
+.access-role-card.employee .access-role-icon { background:#f0f3f7; color:#66768d; }
+.access-level { color:#96a1b2; font-size:11px; }
+.access-role-card h2 { font-size:21px; font-weight:650; color:#24344c; }
+.access-role-subtitle { display:block; margin-top:7px; color:#6a7c94; font-size:12px; }
+.access-role-card > p { font-size:12px; line-height:1.9; color:#758094; margin-top:17px; min-height:68px; }
+.access-role-card ul { padding:17px 0 0; margin:17px 0 0; list-style:none; border-top:1px solid #edf0f4; }
+.access-role-card li { display:flex; align-items:center; gap:9px; color:#55667e; font-size:11px; line-height:1.6; margin:11px 0; }
+.access-role-card li svg { color:#8094ae; flex-shrink:0; }
+.access-matrix .panel-title { padding:22px 24px 18px; }
+.access-matrix th:first-child { width:26%; }
+.access-matrix td { white-space:normal; line-height:1.7; }
+.access-matrix td:first-child { font-weight:500; color:#384a64; }
+.access-matrix-note { padding:16px 24px; font-size:11px; line-height:1.8; color:#7c899a; background:#fafbfd; border-top:1px solid #edf1f6; }
+.access-flow { padding:22px 25px; border:1px solid #dce6f4; border-radius:12px; background:#edf4fba6; }
+.access-flow > div { display:flex; align-items:center; gap:9px; color:#4872ac; }
+.access-flow h3 { font-size:13px; color:#3b536f; }
+.access-flow > p { display:flex; align-items:center; flex-wrap:wrap; gap:15px; margin:18px 0 12px; color:#466083; font-size:12px; }
+.access-flow > p > i { width:1px; height:19px; background:#d3dfef; margin:0 6px; }
+.access-flow > small { font-size:11px; line-height:1.9; color:#7b8ba2; }
+.access-team-summary { display:flex; align-items:center; gap:45px; padding:22px 25px; margin-bottom:21px; border:1px solid #dfe7f1; border-radius:11px; background:#f0f5fbe6; }
+.access-team-summary > div { display:flex; align-items:center; gap:13px; color:#6983a7; flex-shrink:0; }
+.access-team-summary > div > span { font-size:11px; color:#7c8ba0; }
+.access-team-summary strong { display:block; font-size:22px; line-height:1.3; font-weight:600; margin-top:7px; color:#334968; }
+.access-team-summary strong small { font-size:11px; font-weight:400; }
+.access-team-summary > p { color:#5e718c; font-size:11px; line-height:1.8; margin-left:auto; }
+.access-team-summary > p small { display:block; margin-top:5px; font-size:10px; color:#8a98ab; }
+.access-team-list .filter-bar { gap:12px; }
+.access-team-list .search-field { flex:1; max-width:440px; }
+.access-team-list .custom-select { min-width:130px; }
+.access-result-count { margin-left:auto; font-size:11px; color:#8b98aa; }
+.access-team-list td { font-size:11px; }
+.access-team-list td small { line-height:1.8; }
+.access-team-list .owner-cell b { font-weight:550; font-size:12px; }
+.access-role-badge { display:inline-flex; border:1px solid #e0e6ef; border-radius:5px; padding:5px 9px; font-size:11px; line-height:1.3; color:#6e7c90; background:#f5f7fa; }
+.access-role-badge.admin { color:#334963; background:#eaf0f8; border-color:#d7e0ed; }
+.access-role-badge.supervisor { color:#316bc8; background:#eff5ff; border-color:#d7e5fc; }
+.access-permission { font-size:11px; color:#547093; }
+.access-permission.none { color:#97a2b1; }
+.access-permission.read { color:#7b8798; }
+.access-status { display:inline-flex; align-items:center; gap:6px; color:#8b95a5; white-space:nowrap; }
+.access-status i { width:5px; height:5px; border-radius:50%; background:#aeb6c2; }
+.access-status.active { color:#5176a6; }
+.access-status.active i { background:#5e91d6; }
+.access-self { font-size:9px; color:#8fa0b8; margin-left:7px; font-weight:400; }
+.access-empty { display:flex; align-items:center; flex-direction:column; gap:12px; padding:58px 20px; color:#92a0b5; }
+.access-empty p { font-size:12px; }
+.access-error { display:flex; gap:15px; align-items:center; justify-content:space-between; font-size:12px; line-height:1.8; border:1px solid #ecd5d5; border-radius:8px; color:#a74242; padding:11px 14px; margin:0 0 18px; background:#fcf6f6; }
+.access-modal.modal { width:800px; max-width:calc(100vw - 40px); max-height:92dvh; overflow:hidden; display:flex; flex-direction:column; border-radius:15px; }
+.access-modal > header { flex-shrink:0; align-items:flex-start; padding:24px 29px 20px; border-bottom:1px solid #e8edf4; }
+.access-modal-eyebrow { display:block; color:#93a0b3; letter-spacing:1.2px; font-size:9px; margin-bottom:8px; }
+.access-modal > header h2 { font-size:21px; letter-spacing:0; font-weight:600; color:#24364f; }
+.access-modal > header p { font-size:11px; line-height:1.8; color:#8b98ab; margin-top:8px; }
+.access-modal > form { display:flex; flex-direction:column; min-height:0; }
+.access-modal .access-modal-body { overflow-y:auto; padding:0 29px 22px; scrollbar-width:thin; }
+.access-fieldset { padding:0; border:0; margin:0; min-width:0; }
+.access-form-section { padding:24px 0; border-bottom:1px solid #e9eef4; }
+.access-section-heading { display:flex; align-items:baseline; justify-content:space-between; gap:15px; margin-bottom:19px; }
+.access-section-heading h3 { font-size:13px; font-weight:600; color:#3a4b63; }
+.access-section-heading > span { font-size:10px; color:#9aa5b5; }
+.access-modal .form-grid { gap:17px 20px; }
+.access-modal .field { margin-bottom:0; font-size:11px; gap:8px; color:#61728b; }
+.access-modal .field > span { display:block; }
+.access-modal .field em { font-style:normal; color:#bc6a6a; }
+.access-modal .field input { height:40px; font-size:12px; border-color:#dfe6ee; padding:9px 11px; }
+.access-modal .field input:disabled { background:#f7f9fc; color:#8e9bae; }
+.access-modal .field input::placeholder { color:#aab3c1; }
+.access-modal .select-trigger { min-height:40px; font-size:12px; }
+.access-role-choices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.access-role-choices > button { display:flex; align-items:center; gap:10px; text-align:left; border:1px solid #e1e7f0; background:#fff; padding:14px 12px; border-radius:9px; min-height:72px; color:#8192aa; }
+.access-role-choices > button > span { flex:1; }
+.access-role-choices b { display:block; color:#566982; font-size:12px; font-weight:550; }
+.access-role-choices small { display:block; color:#8e9aae; font-size:9px; margin-top:5px; line-height:1.6; }
+.access-role-choices > button.selected { color:#4075d6; border-color:#a8c5f4; background:#f3f7ff; box-shadow:0 0 0 1px #a8c5f429; }
+.access-role-choices > button.selected b { color:#3c68ad; }
+.access-role-choices > button > svg { flex-shrink:0; }
+.access-manager-row { margin-top:19px; }
+.access-fixed-value { display:flex; gap:9px; align-items:center; border:1px solid #e3e9f0; border-radius:7px; background:#f7f9fc; height:40px; padding:0 12px; color:#687d9b; }
+.access-fixed-value > span { margin-left:auto; font-size:10px; color:#9aa7b8; }
+.access-help { font-size:10px; color:#8c9aaf; line-height:1.9; margin-top:11px; }
+.access-permission-choices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.access-permission-choices > button { position:relative; border:1px solid #e2e8f0; border-radius:8px; padding:13px; text-align:left; }
+.access-permission-choices > button > svg { position:absolute; right:11px; top:12px; color:#4679d3; }
+.access-permission-choices b { display:block; font-size:12px; color:#5f728e; font-weight:500; }
+.access-permission-choices small { display:block; margin-top:5px; font-size:10px; color:#93a1b5; }
+.access-permission-choices > button.selected { background:#f2f7ff; border-color:#a9c7f6; }
+.access-permission-choices > button.selected b { color:#3b6bb5; }
+.access-scope-field { margin-top:18px; }
+.access-record-details { margin-top:18px; border:1px solid #e2e8f1; border-radius:9px; overflow:hidden; }
+.access-record-details > summary, .access-field-details > summary { list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px; font-size:11px; color:#657a98; }
+.access-record-details > summary::-webkit-details-marker, .access-field-details > summary::-webkit-details-marker { display:none; }
+.access-record-details > summary > span, .access-field-details > summary > span { display:flex; align-items:center; gap:9px; }
+.access-record-details > summary b { font-weight:400; color:#8f9fb4; font-size:10px; margin-left:3px; }
+.access-record-details[open] > summary { border-bottom:1px solid #e9eef6; background:#f9fbff; }
+.access-record-details[open] > summary > svg, .access-field-details[open] > summary > svg { transform:rotate(180deg); }
+.access-record-content { padding:0 14px 14px; }
+.access-record-tabs { display:flex; flex-wrap:wrap; gap:5px; margin:14px 0 10px; }
+.access-record-tabs > button { display:flex; align-items:center; gap:6px; padding:8px 10px; border-radius:6px; font-size:10px; color:#8191a8; }
+.access-record-tabs > button.active { color:#3d72c5; background:#eef4ff; }
+.access-record-tabs > button > span { font-size:9px; color:inherit; opacity:.65; }
+.access-record-search { display:flex; align-items:center; gap:7px; border:1px solid #e1e8f1; border-radius:6px; padding-left:10px; color:#93a3b8; }
+.access-record-search input { flex:1; width:100%; border:0; font-size:11px; padding:9px; background:none; }
+.access-record-search input:focus { box-shadow:none; }
+.access-record-search:focus-within { outline:2px solid #c3d8fa; }
+.access-record-search input::placeholder { color:#a0aebf; }
+.access-record-options { margin-top:10px; max-height:215px; overflow-y:auto; scrollbar-width:thin; }
+.access-record-options > label { display:flex; gap:11px; align-items:flex-start; padding:10px 5px; border-bottom:1px solid #f0f3f7; cursor:pointer; }
+.access-record-options > label:last-child { border-bottom:0; }
+.access-record-options > label input { margin-top:2px; }
+.access-record-options > label > span { min-width:0; }
+.access-record-options b { display:block; font-size:11px; line-height:1.6; font-weight:400; color:#5e728e; overflow-wrap:anywhere; }
+.access-record-options small { display:block; font-size:9px; line-height:1.8; color:#9cabbf; }
+.access-record-empty { padding:22px; text-align:center; color:#98a5b8; font-size:11px; }
+.access-legacy-grants { padding:11px; margin-top:10px; background:#f7f9fc; border:1px solid #e5ebf3; border-radius:7px; }
+.access-legacy-grants > p { font-size:10px; color:#8292a8; margin-bottom:8px; }
+.access-legacy-grants > label { display:inline-flex; align-items:center; gap:7px; margin:4px 14px 4px 0; font-size:11px; color:#6c809b; }
+.access-field-details { margin:5px 0 0; }
+.access-field-details > summary { padding:18px 0 13px; }
+.access-summary-note { color:#9dabbf; font-size:10px; margin-left:8px; }
+.access-field-details > .access-help { margin-top:0; }
+.access-hidden-options { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:15px 0; }
+.access-hidden-options > label { display:flex; align-items:flex-start; gap:9px; padding:12px; border:1px solid #e4eaf1; border-radius:7px; }
+.access-hidden-options input { margin-top:2px; }
+.access-hidden-options b { font-size:11px; font-weight:400; color:#647993; }
+.access-hidden-options small { display:block; font-size:9px; line-height:1.8; color:#98a7ba; margin-top:4px; }
+.access-form-note { display:flex; gap:8px; align-items:flex-start; font-size:10px; line-height:1.9; color:#9aa7b9; margin-top:12px; }
+.access-form-note svg { flex-shrink:0; margin-top:2px; }
+.access-modal-body > .access-error { margin:16px 0 0; }
+.access-modal-footer { display:flex; align-items:center; justify-content:flex-end; flex-shrink:0; gap:10px; background:#f8faff; border-top:1px solid #e4ebf5; padding:17px 29px; }
+.access-modal-footer > span { display:flex; align-items:center; gap:6px; margin-right:auto; color:#9aa8bc; font-size:10px; }
+.access-modal-footer .btn { font-size:11px; min-height:38px; }
+.access-user-actions { display:flex; flex-direction:column; align-items:flex-start; gap:9px; }
+.access-user-actions .text-btn { white-space:nowrap; }
+.access-login-status { display:flex; flex-direction:column; gap:5px; }
+.access-login-status b { color:#60718b; font-size:11px; font-weight:500; white-space:nowrap; }
+.access-login-status small { color:#93a0b3; font-size:10px; white-space:nowrap; }
+.access-login-status.unconfigured b { color:#997a49; }
+.access-login-configuration { display:flex; align-items:center; gap:13px; padding:15px 17px; background:#f5f8fc; border:1px solid #e5ebf4; border-radius:9px; color:#7792b8; }
+.access-password-modal.modal { width:480px; }
+.access-password-modal .access-modal-body { padding-top:21px; }
+.access-password-modal .field + .field { margin-top:19px; }
+.access-password-notice { display:flex; gap:10px; align-items:flex-start; margin:0 0 21px; padding:12px 14px; border:1px solid #dce7f7; border-radius:8px; background:#f3f7fd; color:#7186a4; font-size:11px; line-height:1.8; }
+.access-password-notice svg { flex-shrink:0; margin-top:2px; color:#7598c7; }
+@media(max-width:1100px) { .access-role-cards { gap:12px; } .access-role-card { padding:18px; } .access-role-card > p { min-height:92px; } .access-team-summary { gap:25px; } .access-team-summary > p { max-width:300px; } }
+@media(max-width:800px) { .access-role-cards { grid-template-columns:1fr; } .access-role-card > p { min-height:0; } .access-team-summary { flex-wrap:wrap; } .access-team-summary > p { width:100%; max-width:none; margin-left:0; } .access-role-card ul { display:flex; flex-wrap:wrap; gap:0 20px; } }
+@media(max-width:680px) { .access-modal.modal { max-width:calc(100vw - 20px); max-height:95dvh; } .access-modal > header { padding:21px 18px 18px; } .access-modal .access-modal-body { padding:0 18px 20px; } .access-modal-footer { padding:14px 18px; } .access-modal-footer > span { display:none; } .access-modal .form-grid { gap:15px; } .access-role-choices { grid-template-columns:1fr; } .access-role-choices > button { min-height:58px; padding:11px 13px; } .access-section-heading { align-items:flex-start; gap:8px; } .access-section-heading > span { max-width:150px; text-align:right; line-height:1.6; } .access-permission-choices { gap:7px; } .access-permission-choices > button { padding:11px 8px; } .access-permission-choices small { font-size:9px; } .access-permission-choices > button > svg { right:5px; top:10px; width:11px; } .access-hidden-options { grid-template-columns:1fr; } .access-result-count { font-size:10px; } .access-team-summary { padding:18px; gap:25px; } .access-team-summary strong { font-size:20px; } .access-flow { padding:20px; } .access-flow > p { gap:11px; } .access-flow > p > i { flex-basis:100%; height:0; } .access-matrix th { min-width:120px; } .access-role-cards { margin-bottom:18px; } }

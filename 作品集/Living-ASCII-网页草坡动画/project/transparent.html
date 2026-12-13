@@ -27,6 +27,7 @@
     #save{background:var(--ink);color:#fff;border-radius:6px;padding:0 18px;white-space:nowrap;font-size:13px}
     #stage{position:relative;isolation:isolate;width:100%;aspect-ratio:3060/1312;background:#fff}
     #stage[data-sky=dark]{background:#101316}
+    #stage[data-sky=original]{background:#030904}
     #stage[data-sky=grid],.grid{background:repeating-conic-gradient(#d6d9d3 0 25%,white 25% 50%) 0 0/24px 24px}
     #stage[data-sky=color]{background:var(--custom)}
     #panel{position:absolute;display:none;top:7%;inset-inline:13%;height:86%;text-align:center;
@@ -51,11 +52,12 @@
     .choices button b{font-weight:500}
     .choices [aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
     .choices [aria-pressed=true] b{font-weight:700}
-    #surfaces{gap:16px}
+    #surfaces{gap:clamp(10px,1vw,20px)}
     #surfaces button,.pick{color:var(--sub);font-size:13px;gap:6px;min-width:44px}
     #surfaces button[aria-pressed=true],.pick.selected{color:var(--ink);font-weight:650}
     #surfaces button[aria-pressed=true] i,.pick.selected input{outline:1.5px solid var(--ink);outline-offset:2px}
     i,#tint{width:18px;height:18px;border:1px solid #b4b9ad;border-radius:50%;display:inline-block}
+    i.original{background:#040a05;border-color:#040a05;box-shadow:inset 0 -5px #91a658}
     i.white{background:#fff}i.dark{background:#101316}i.grid{background-size:8px 8px}
     i.panel{background:linear-gradient(90deg,#fff 24%,#101316 24% 76%,#fff 76%)}
     .pick{position:relative;min-height:44px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
@@ -66,7 +68,7 @@
     .pick:has(:focus-visible){outline:3px solid #477400;outline-offset:4px}
     noscript{display:block;padding:12px var(--m)}
     @media(hover:hover){button:enabled:hover,#surfaces button:hover,.pick:hover{color:#456600}#save:enabled:hover{background:#314521;color:white}}
-    @media(max-width:1050px){
+    @media(max-width:1150px){
       .choices{width:100%;justify-content:space-between}
       .settings{gap:13px}
       #surfaces{width:100%;justify-content:flex-start;flex-wrap:wrap}
@@ -79,7 +81,7 @@
       .transport{gap:11px;padding-block:3px}
       .choices{display:grid;grid-template-columns:1fr 1fr;gap:11px 20px}
       .choices button{justify-content:start;width:100%;font-size:15px}
-      #surfaces{justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+      #surfaces{justify-content:space-between;gap:clamp(3px,calc(10vw - 29px),8px);border-top:1px solid var(--line);padding-top:12px}
       #surfaces button,.pick{flex-direction:column;min-height:56px;font-size:12px}
       .settings{padding-top:11px;gap:16px}
       #panel{padding-top:2%}
@@ -131,6 +133,7 @@
         <button type="button" data-scene="basin" aria-pressed="false"><span class="mono">04</span><b>深谷微光</b><small lang="en">Basin Glow</small></button>
       </div>
       <div id="surfaces" role="group" aria-label="预览背景，仅影响预览">
+        <button type="button" data-bg="original" aria-pressed="false" title="显示未经透明处理的同一帧" disabled><i aria-hidden="true" class="original"></i>原版</button>
         <button type="button" data-bg="white" aria-pressed="true"><i aria-hidden="true" class="white"></i>白底</button>
         <button type="button" data-bg="dark" aria-pressed="false"><i aria-hidden="true" class="dark"></i>深色</button>
         <button type="button" data-bg="grid" aria-pressed="false"><i aria-hidden="true" class="grid"></i>棋盘格</button>
@@ -163,6 +166,7 @@
       grass.setAttribute('scene',button.dataset.scene);
     }
     function paint(key){
+      if(grass.ready && (stage.dataset.sky==='original')!==(key==='original')) grass.showOriginal(key==='original');
       stage.dataset.sky=key;
       stage.style.setProperty('--custom',tint.value);
       for(const b of backgrounds) b.setAttribute('aria-pressed',b.dataset.bg===key);
@@ -179,7 +183,7 @@
       counter.textContent=num(i)+' / 384';
     }
     function enable(canRender){
-      play.disabled=track.disabled=save.disabled=!canRender;
+      play.disabled=track.disabled=save.disabled=el('[data-bg=original]').disabled=!canRender;
     }
     grass.addEventListener('loading',()=>{
       clearTimeout(pending);enable(false);
@@ -189,10 +193,12 @@
     grass.addEventListener('ready',()=>{
       clearTimeout(pending);enable(true);
       status.textContent='';
+      if(stage.dataset.sky==='original') grass.showOriginal(true);
       updatePlay();display(grass.info.frame);
     });
     grass.addEventListener('fallback',()=>{
       clearTimeout(pending);enable(false);
+      if(stage.dataset.sky==='original') paint('white');
       status.textContent='已切换到透明静帧。请检查 WebGL 2 和素材文件。';
       const poster=grass.shadowRoot.querySelector('img');
       poster?.addEventListener('error',()=>{if(poster.isConnected)status.textContent='静帧载入失败，请检查素材文件。'});
@@ -208,7 +214,9 @@
     tint.addEventListener('change',remember);
     save.addEventListener('click',()=>{
       const {scene,frame}=grass.info;
-      grass.seekFrame(frame);
+      // Only the preview can show the source. Always export the transparent draw.
+      const compare=stage.dataset.sky==='original';
+      grass.showOriginal(false);
       grass.shadowRoot.querySelector('canvas').toBlob(blob=>{
         if(!blob){status.textContent='导出失败，请重试。';return}
         const link=document.createElement('a');
@@ -217,6 +225,7 @@
         link.click();
         setTimeout(()=>URL.revokeObjectURL(link.href),30000);
       },'image/png');
+      if(compare) grass.showOriginal(true);
     });
     choose(scenes.find(b=>b.dataset.scene===param.get('scene'))||scenes[2]);
     const bg=param.get('bg');

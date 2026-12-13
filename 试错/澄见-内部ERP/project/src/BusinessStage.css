@@ -1,0 +1,117 @@
+/* Scope stage-change forms independently from record-edit modals. */
+.business-stage-modal.modal {
+  width: 540px;
+  max-height: min(760px, 92dvh);
+  overflow: hidden;
+  border: 1px solid #e2e7ef;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 24px 90px #14213b30;
+}
+.business-stage-modal.modal > header {
+  padding: 24px 26px 20px;
+  align-items: flex-start;
+  border-bottom: 1px solid #edf0f4;
+}
+.business-stage-eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  color: #8290a3;
+  font-size: 11px;
+  letter-spacing: .8px;
+}
+.business-stage-modal.modal h2 {
+  margin: 0;
+  color: #1d2939;
+  font-size: 20px;
+  text-wrap: balance;
+  line-height: 1.45;
+  font-weight: 600;
+  letter-spacing: -.3px;
+}
+.business-stage-modal > header .icon-btn { margin: 0 -5px 0 10px; }
+.business-stage-modal > form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.business-stage-body.modal-body { padding: 22px 26px 24px; overscroll-behavior: contain; }
+.business-stage-transition {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 15px 18px;
+  border: 1px solid #e8edf4;
+  border-radius: 10px;
+  background: #f7f9fc;
+}
+.business-stage-transition > div { flex: 1; min-width: 0; }
+.business-stage-transition span { display: block; margin-bottom: 6px; color: #8190a3; font-size: 11px; }
+.business-stage-transition strong { color: #475467; font-size: 15px; line-height: 1.4; font-weight: 550; }
+.business-stage-transition > svg { flex-shrink: 0; color: #a0acbc; }
+.business-stage-transition .business-stage-target strong { color: #2858cd; }
+.business-stage-explanation { display: flex; align-items: flex-start; gap: 8px; margin: 17px 0 22px; color: #637084; }
+.business-stage-explanation > svg { flex-shrink: 0; margin-top: 3px; color: #8797ad; }
+.business-stage-explanation p { font-size: 12px; line-height: 1.85; }
+.business-stage-dates { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 22px; }
+.business-stage-input-group { margin-bottom: 20px !important; }
+.business-stage-three-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.business-stage-three-actions .btn { min-height: 38px; }
+.business-stage-three-actions .business-void { color: #a64040; }
+.business-stage-data-note { display: flex; align-items: flex-start; gap: 7px; color: #596b85; font-size: 12px; line-height: 1.8; margin-top: 14px; }
+.business-stage-data-note svg { flex-shrink: 0; margin-top: 3px; }
+.business-stage-modal button:focus-visible { outline: 2px solid #2858cd; outline-offset: 3px; }
+.business-stage-modal .field { gap: 9px; margin-bottom: 0; color: #344054; font-size: 12px; }
+.business-stage-modal .field > span { display: block; font-weight: 500; }
+.business-stage-modal .field > span small { margin-left: 5px; font-size: 11px; font-weight: 400; color: #98a2b3; }
+.business-stage-modal .field em { color: #bd4242; font-style: normal; margin-left: 3px; }
+.business-stage-modal .field input, .business-stage-modal .field textarea {
+  width: 100%;
+  border-color: #dbe1e9;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.7;
+  padding: 11px 12px;
+  color: #344054;
+}
+.business-stage-modal .field textarea { min-height: 118px; resize: vertical; }
+.business-stage-modal .field textarea::placeholder { font-size: 12px; color: #667487; }
+.business-stage-modal .field input:focus, .business-stage-modal .field textarea:focus { border-color: #8daae8; box-shadow: 0 0 0 3px #3167d90c; }
+.business-stage-modal .field [aria-invalid="true"] { border-color: #d98989; box-shadow: 0 0 0 3px #bd424209; }
+.business-stage-note-meta { display: flex; justify-content: space-between; gap: 14px; margin-top: 8px; color: #8a96a6; }
+.business-stage-note-meta small { font-size: 11px; line-height: 1.6; }
+.business-stage-note-meta small:last-child { flex-shrink: 0; font-variant-numeric: tabular-nums; }
+.business-stage-modal .business-stage-field-error { margin-top: 7px; color: #b33e3e; font-size: 11px; line-height: 1.7; }
+.business-stage-dates .business-stage-field-error { margin-top: 0; }
+.business-stage-modal .business-stage-submit-error { margin-top: 15px; padding: 10px 12px; border: 1px solid #edd7d7; border-radius: 8px; color: #a94343; background: #fdf7f7; font-size: 12px; }
+.business-stage-modal .business-stage-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 26px;
+  border-top: 1px solid #edf0f4;
+  background: #fafbfd;
+  flex-shrink: 0;
+}
+.business-stage-footer .btn { min-height: 38px; min-width: 78px; padding: 9px 17px; font-size: 12px; border-radius: 8px; }
+.business-stage-footer .btn.primary { min-width: 108px; }
+.business-stage-spinner { animation: business-stage-spin 1s linear infinite; }
+@keyframes business-stage-spin { to { transform: rotate(360deg); } }
+@media (max-width: 540px) {
+  .business-stage-overlay.overlay { padding: 14px; }
+  .business-stage-modal.modal { max-height: 94dvh; border-radius: 13px; }
+  .business-stage-modal.modal > header { padding: 21px 20px 17px; }
+  .business-stage-modal.modal h2 { font-size: 18px; }
+  .business-stage-body.modal-body { padding: 19px 20px 21px; }
+  .business-stage-modal .business-stage-footer { padding: 15px 20px; }
+  .business-stage-dates { grid-template-columns: 1fr; gap: 16px; }
+  .business-stage-transition { padding: 13px 15px; gap: 16px; }
+  .business-stage-note-meta { gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .business-stage-spinner { animation: none; } }
+
+.business-approval-pending{display:flex;gap:12px;background:#eff6ff;border:1px solid #cddff7;border-radius:9px;padding:15px 17px;margin:15px 0;color:#244a79;font-size:12px;line-height:1.8}.business-approval-pending>svg{width:18px;height:18px;margin-top:3px;flex-shrink:0}.business-approval-pending strong{font-size:13px}.business-approval-pending p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.business-approval-result{font-size:11px;line-height:1.8;border-left:3px solid #cbd5e1;padding:4px 12px;margin:14px 0;color:#536174}.business-approval-result span{margin-left:12px;color:#758398}.business-stage-review{padding:12px 15px;background:#f5f7fa;border-radius:8px;font-size:12px;line-height:1.9;color:#475569;white-space:pre-wrap;overflow-wrap:anywhere}
+
+.business-list-stage{display:flex;align-items:flex-start;flex-direction:column;gap:5px}.business-list-stage>small{display:inline-flex;align-items:center;gap:4px;color:#3970b4;font-size:10px;white-space:nowrap}
+
+.business-stage-help { margin:12px 0 0; color:#637084; font-size:12px; line-height:1.8; }

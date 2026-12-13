@@ -1,0 +1,37 @@
+# Nested repository metadata kept only as a local backup
+**/.git-inner-backup/
+
+# Package managers and builds
+.pnpm-store/
+**/node_modules/
+**/dist/
+**/.vite/
+**/target/
+**/.playwright-cli/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Office temporary files
+~$*.docx
+~$*.xlsx
+~$*.pptx
+
+# Logs and local data
+*.log
+*.db
+*.sqlite
+*.sqlite3
+**/data/
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

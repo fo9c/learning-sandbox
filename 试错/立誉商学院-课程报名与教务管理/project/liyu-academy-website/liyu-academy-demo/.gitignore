@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.vite/
+.git-inner-backup/
+
+.env
+.env.*
+!.env.example
+
+*.log
+.DS_Store
+Thumbs.db
+
+# Requirements confirmation documents are stored only as explicit versions.
+docs/~$*.docx
+docs/立誉商学院网站_需求与功能界面确认稿.docx

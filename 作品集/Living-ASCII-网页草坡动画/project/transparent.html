@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fafaf7">
+  <title>层叠山脊 · 风过山脊</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root{color-scheme:light;--ink:#192116;--sub:#5d645a;--line:#d9ddd4;--paper:#fafaf7;--m:clamp(18px,3vw,65px);
+      background:var(--paper);color:var(--ink);font:14px/1.5 system-ui,"PingFang SC",sans-serif}
+    *{box-sizing:border-box}
+    body,p,h1{margin:0}
+    body{min-height:100svh;padding:max(0px,env(safe-area-inset-top)) env(safe-area-inset-right) max(16px,env(safe-area-inset-bottom)) env(safe-area-inset-left)}
+    h1{text-wrap:balance;font-weight:640;font-size:19px;letter-spacing:.08em}
+    button,input{font:inherit;-webkit-tap-highlight-color:#7b994230;color:inherit;touch-action:manipulation;cursor:pointer}
+    button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:none;border:0;padding:0;min-height:44px}
+    :focus-visible{outline:3px solid #477400;outline-offset:4px}
+    button:disabled,input:disabled{cursor:default;opacity:.48}
+    small,.mono{font:12px/1.4 "SFMono-Regular",Consolas,monospace;font-variant-numeric:tabular-nums;color:var(--sub)}
+    header,.brand,.transport,.settings,.choices,#surfaces{display:flex;align-items:center}
+    header{justify-content:space-between;padding:12px var(--m);border-bottom:1px solid var(--line);gap:14px}
+    .brand{gap:13px}
+    .brand small{letter-spacing:.13em;margin-left:4px}
+    .logo{width:32px;height:32px}
+    #status{min-width:0;overflow-wrap:anywhere;margin-left:auto;color:var(--sub);font-size:13px}
+    #save{background:var(--ink);color:#fff;border-radius:6px;padding:0 18px;white-space:nowrap;font-size:13px}
+    #stage{position:relative;isolation:isolate;width:100%;aspect-ratio:3060/1312;background:#fff}
+    #stage[data-sky=dark]{background:#101316}
+    #stage[data-sky=grid],.grid{background:repeating-conic-gradient(#d6d9d3 0 25%,white 25% 50%) 0 0/24px 24px}
+    #stage[data-sky=color]{background:var(--custom)}
+    #panel{position:absolute;display:none;top:7%;inset-inline:13%;height:86%;text-align:center;
+      padding-top:4%;color:#fafaf7;background:#101315;border-radius:clamp(5px,1.5vw,28px);box-shadow:0 1vw 5vw #19211626}
+    #stage[data-sky=panel] #panel{display:block}
+    #panel small{font-size:clamp(8px,1vw,22px);letter-spacing:.15em;color:#c4dc8a}
+    #panel p{font:italic 5.6vw/1.25 Georgia,"Times New Roman",serif;letter-spacing:-.04em}
+    #panel[data-key=valley]{padding-top:1.4%;top:4%}
+    #panel[data-key=valley] p{font-size:4.2vw}
+    #panel small{display:block}
+    #grass{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;background:transparent}
+    .transport{gap:20px;padding:7px var(--m);border-bottom:1px solid var(--line)}
+    #toggle{min-width:62px;font-size:14px;font-weight:560}
+    #toggle[aria-label=播放动画] .pause,#toggle[aria-label=暂停动画] .play{display:none}
+    #track{margin:0;min-width:0;flex:1;height:40px;accent-color:var(--ink)}
+    #counter{white-space:nowrap}
+    .settings{padding:19px var(--m) 0;gap:22px 38px;flex-wrap:wrap;justify-content:space-between}
+    .choices{gap:clamp(18px,2.6vw,62px)}
+    .choices button{display:grid;grid-template-columns:auto 1fr;gap:3px 9px;justify-items:start;align-content:center;text-align:left;
+      padding:5px 0;border-bottom:2px solid transparent;font-size:16px;color:var(--sub)}
+    .choices button small{grid-column:2;white-space:nowrap}
+    .choices button b{font-weight:500}
+    .choices [aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+    .choices [aria-pressed=true] b{font-weight:700}
+    #surfaces{gap:16px}
+    #surfaces button,.pick{color:var(--sub);font-size:13px;gap:6px;min-width:44px}
+    #surfaces button[aria-pressed=true],.pick.selected{color:var(--ink);font-weight:650}
+    #surfaces button[aria-pressed=true] i,.pick.selected input{outline:1.5px solid var(--ink);outline-offset:2px}
+    i,#tint{width:18px;height:18px;border:1px solid #b4b9ad;border-radius:50%;display:inline-block}
+    i.white{background:#fff}i.dark{background:#101316}i.grid{background-size:8px 8px}
+    i.panel{background:linear-gradient(90deg,#fff 24%,#101316 24% 76%,#fff 76%)}
+    .pick{position:relative;min-height:44px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+    #tint{appearance:none;overflow:hidden;padding:0;margin:0;background:none}
+    #tint::-webkit-color-swatch-wrapper{padding:0}
+    #tint::-webkit-color-swatch{border:0}
+    #tint::-moz-color-swatch{border:0}
+    .pick:has(:focus-visible){outline:3px solid #477400;outline-offset:4px}
+    noscript{display:block;padding:12px var(--m)}
+    @media(hover:hover){button:enabled:hover,#surfaces button:hover,.pick:hover{color:#456600}#save:enabled:hover{background:#314521;color:white}}
+    @media(max-width:1050px){
+      .choices{width:100%;justify-content:space-between}
+      .settings{gap:13px}
+      #surfaces{width:100%;justify-content:flex-start;flex-wrap:wrap}
+    }
+    @media(max-width:680px){
+      header{flex-wrap:wrap;gap:4px 10px;padding-block:10px}
+      .brand{gap:7px}.brand small{display:none}h1{font-size:17px}.logo{width:26px;height:26px}
+      #status:not(:empty){order:3;width:100%;text-align:center}
+      #save{padding:0 11px}
+      .transport{gap:11px;padding-block:3px}
+      .choices{display:grid;grid-template-columns:1fr 1fr;gap:11px 20px}
+      .choices button{justify-content:start;width:100%;font-size:15px}
+      #surfaces{justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+      #surfaces button,.pick{flex-direction:column;min-height:56px;font-size:12px}
+      .settings{padding-top:11px;gap:16px}
+      #panel{padding-top:2%}
+      #panel[data-key=valley] small{display:none}
+    }
+    @media(max-width:380px){.choices button{gap:3px 5px}.choices small{font-size:11px}}
+    .skip{position:absolute;top:0;left:8px;z-index:3;background:#fff;color:var(--ink);padding:10px;transform:translateY(-150%)}
+    .skip:focus-visible{transform:translateY(6px)}
+    @media(pointer:fine){html{overscroll-behavior:none}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳到动画</a>
+  <header>
+    <div class="brand" translate="no">
+      <svg aria-hidden="true" class="logo" width="32" height="32" viewBox="0 0 32 32" fill="currentColor">
+        <path d="M1 28Q7 10 21 3 10 14 7 28M10 28Q14 13 30 8 18 17 16 28M19 28Q21 21 32 18 26 22 25 28Z"/>
+      </svg>
+      <h1>风过山脊</h1><small lang="en">LIVING ASCII</small>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+    <button id="save" type="button" disabled>
+      <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 2v11m-5-5 5 5 5-5M3 14v3h14v-3"/></svg>
+      导出透明 PNG
+    </button>
+  </header>
+  <main id="main" tabindex="-1">
+    <div id="stage" data-sky="white">
+      <div id="panel" aria-hidden="true" lang="en"><small id="panel-number"></small><p id="panel-title"></p></div>
+      <living-ascii-alpha id="grass" fetchpriority="high" scene="ridges" resolution="3060" density="1" glare="0" amp="0.6"
+        loop="16" fps="24" wind="right" light="upper-left" role="img" aria-label="层叠山脊上的草叶随风向右摆动"></living-ascii-alpha>
+    </div>
+    <noscript>请启用 JavaScript 查看透明动画。</noscript>
+    <div class="transport">
+      <button id="toggle" type="button" aria-controls="grass" aria-label="播放动画" disabled>
+        <svg aria-hidden="true" fill="currentColor" width="15" height="15" viewBox="0 0 16 16">
+          <path class="play" d="M2 1 15 8 2 15Z"/><path class="pause" d="M2 1h4v14H2zm8 0h4v14h-4z"/>
+        </svg>
+        <span>播放</span>
+      </button>
+      <input id="track" name="frame" autocomplete="off" type="range" disabled min="0" max="383" value="0" step="1" aria-label="选择动画帧" aria-controls="grass">
+      <span class="mono" id="counter" aria-hidden="true">001 / 384</span>
+    </div>
+    <div class="settings">
+      <div class="choices" role="group" aria-label="山谷场景">
+        <button type="button" data-scene="hills" aria-pressed="false"><span class="mono">01</span><b>逆光草坡</b><small lang="en">Backlit Hills</small></button>
+        <button type="button" data-scene="valley" aria-pressed="false"><span class="mono">02</span><b>风吹草谷</b><small lang="en">Wind Valley</small></button>
+        <button type="button" data-scene="ridges" aria-pressed="true"><span class="mono">03</span><b>层叠山脊</b><small lang="en">Layered Ridges</small></button>
+        <button type="button" data-scene="basin" aria-pressed="false"><span class="mono">04</span><b>深谷微光</b><small lang="en">Basin Glow</small></button>
+      </div>
+      <div id="surfaces" role="group" aria-label="预览背景，仅影响预览">
+        <button type="button" data-bg="white" aria-pressed="true"><i aria-hidden="true" class="white"></i>白底</button>
+        <button type="button" data-bg="dark" aria-pressed="false"><i aria-hidden="true" class="dark"></i>深色</button>
+        <button type="button" data-bg="grid" aria-pressed="false"><i aria-hidden="true" class="grid"></i>棋盘格</button>
+        <button type="button" data-bg="panel" aria-pressed="false"><i aria-hidden="true" class="panel"></i>叠层</button>
+        <label class="pick"><input id="tint" name="tint" autocomplete="off" type="color" value="#d3e7ff" aria-label="自选背景色">自选色</label>
+      </div>
+    </div>
+  </main>
+  <script>
+  (()=>{
+    const el=s=>document.querySelector(s);
+    const stage=el('#stage'),grass=el('#grass'),play=el('#toggle'),save=el('#save'),tint=el('#tint');
+    const track=el('#track'),counter=el('#counter'),status=el('#status');
+    const scenes=[...document.querySelectorAll('[data-scene]')],backgrounds=[...document.querySelectorAll('[data-bg]')];
+    const param=new URLSearchParams(location.hash.slice(1)||location.search);
+    const num=n=>String(n+1).padStart(3,'0');
+    let pending;
+    function remember(){
+      const key=stage.dataset.sky;
+      history.replaceState(null,'','#scene='+grass.getAttribute('scene')+'&bg='+(key==='color'?tint.value.slice(1):key));
+    }
+    function choose(button){
+      for(const b of scenes) b.setAttribute('aria-pressed',b===button);
+      const name=button.querySelector('b').textContent;
+      document.title=name+' · 风过山脊';
+      el('#panel').dataset.key=button.dataset.scene;
+      el('#panel-number').textContent='LIVING ASCII  /  '+button.querySelector('span').textContent;
+      el('#panel-title').textContent=button.querySelector('small').textContent;
+      grass.setAttribute('aria-label',name+'上的草叶随风向右摆动');
+      grass.setAttribute('scene',button.dataset.scene);
+    }
+    function paint(key){
+      stage.dataset.sky=key;
+      stage.style.setProperty('--custom',tint.value);
+      for(const b of backgrounds) b.setAttribute('aria-pressed',b.dataset.bg===key);
+      el('.pick').classList.toggle('selected',key==='color');
+    }
+    function updatePlay(){
+      const verb=grass.paused?'播放':'暂停';
+      play.querySelector('span').textContent=verb;
+      play.setAttribute('aria-label',verb+'动画');
+    }
+    function display(i){
+      track.value=i;
+      track.setAttribute('aria-valuetext','共 384 帧，当前第 '+(i+1)+' 帧');
+      counter.textContent=num(i)+' / 384';
+    }
+    function enable(canRender){
+      play.disabled=track.disabled=save.disabled=!canRender;
+    }
+    grass.addEventListener('loading',()=>{
+      clearTimeout(pending);enable(false);
+      status.textContent='';
+      pending=setTimeout(()=>status.textContent='正在载入草坡…',300);
+    });
+    grass.addEventListener('ready',()=>{
+      clearTimeout(pending);enable(true);
+      status.textContent='';
+      updatePlay();display(grass.info.frame);
+    });
+    grass.addEventListener('fallback',()=>{
+      clearTimeout(pending);enable(false);
+      status.textContent='已切换到透明静帧。请检查 WebGL 2 和素材文件。';
+      const poster=grass.shadowRoot.querySelector('img');
+      poster?.addEventListener('error',()=>{if(poster.isConnected)status.textContent='静帧载入失败，请检查素材文件。'});
+    });
+    grass.addEventListener('playstate',updatePlay);
+    grass.addEventListener('timeupdate',e=>display(e.detail));
+    play.addEventListener('click',()=>grass.paused?grass.play():grass.pause());
+    track.addEventListener('pointerdown',()=>grass.pause());
+    track.addEventListener('input',()=>{grass.pause();grass.seekFrame(track.valueAsNumber)});
+    for(const b of scenes)b.addEventListener('click',()=>{choose(b);remember()});
+    for(const b of backgrounds)b.addEventListener('click',()=>{paint(b.dataset.bg);remember()});
+    tint.addEventListener('input',()=>paint('color'));
+    tint.addEventListener('change',remember);
+    save.addEventListener('click',()=>{
+      const {scene,frame}=grass.info;
+      grass.seekFrame(frame);
+      grass.shadowRoot.querySelector('canvas').toBlob(blob=>{
+        if(!blob){status.textContent='导出失败，请重试。';return}
+        const link=document.createElement('a');
+        link.download=scene+'-'+num(frame)+'-alpha.png';
+        link.href=URL.createObjectURL(blob);
+        link.click();
+        setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+      },'image/png');
+    });
+    choose(scenes.find(b=>b.dataset.scene===param.get('scene'))||scenes[2]);
+    const bg=param.get('bg');
+    if(/^[\da-f]{6}$/i.test(bg||'')){tint.value='#'+bg;paint('color')}
+    else paint(backgrounds.some(b=>b.dataset.bg===bg)?bg:'white');
+  })();
+  </script>
+  <script src="./living-ascii-alpha.js"></script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+.business-timeline { color: var(--ink, #172033); min-width: 0; }
+.business-timeline *, .business-timeline *::before, .business-timeline *::after { box-sizing: border-box; }
+.business-timeline-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; padding-bottom: 22px; }
+.business-timeline-header h2 { display: flex; align-items: center; gap: 9px; margin: 0; font-size: 17px; line-height: 1.5; font-weight: 600; letter-spacing: -.2px; text-wrap: balance; }
+.business-timeline-header h2 svg { color: var(--accent, #2563eb); flex-shrink: 0; }
+.business-timeline-header p { color: #637084; font-size: 12px; line-height: 1.8; margin: 7px 0 0; }
+.business-timeline-refresh.btn { flex-shrink: 0; min-height: 34px; padding: 7px 12px; font-size: 12px; border-radius: 7px; }
+.business-timeline button { font-family: inherit; touch-action: manipulation; transition: none; }
+.business-timeline button:focus-visible, .business-timeline [tabindex]:focus-visible { outline: 2px solid var(--accent, #2563eb); outline-offset: 3px; }
+.business-timeline button:disabled { cursor: wait; opacity: .58; }
+.business-timeline-notice { display: flex; gap: 9px; align-items: flex-start; padding: 12px 14px; border-left: 3px solid #9bb8e7; background: #f1f6fd; color: #456184; margin-bottom: 20px; }
+.business-timeline-notice svg { flex-shrink: 0; margin-top: 2px; }
+.business-timeline-notice p { margin: 0; font-size: 12px; line-height: 1.7; overflow-wrap: anywhere; }
+.business-timeline-notice.is-error { background: #faf3f3; border-color: #b85f5f; color: #954545; }
+.business-timeline-summary { display: flex; align-items: center; gap: 34px; padding: 0 0 24px; }
+.business-timeline-summary > span { display: flex; flex-direction: column; gap: 6px; }
+.business-timeline-summary small { color: #667487; font-size: 11px; line-height: 1.5; }
+.business-timeline-summary b { font-size: 18px; line-height: 1.4; font-weight: 550; font-variant-numeric: tabular-nums; letter-spacing: -.2px; }
+.business-timeline-summary b em { font-size: 11px; font-style: normal; margin-left: 6px; color: #6d798c; font-weight: 400; }
+.business-timeline-summary > div { margin: auto 0 0 auto; display: flex; align-items: center; gap: 5px; font-size: 10px; line-height: 1.7; color: #667487; }
+.business-timeline-summary time { font-variant-numeric: tabular-nums; }
+.business-timeline-archive-note { margin: -9px 0 20px; color: #667487; font-size: 10px; line-height: 1.8; }
+.business-timeline-chart-scroll { overflow-x: auto; border: 1px solid var(--border, #e2e8f0); border-radius: 9px; background: #fff; scrollbar-width: thin; scrollbar-color: #becde2 transparent; }
+.business-timeline-chart-tools { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin: 0 0 12px; }
+.business-timeline-view-switch { display: inline-flex; padding: 3px; border: 1px solid #dce5f1; border-radius: 7px; background: #f3f6fb; }
+.business-timeline-view-switch button { min-height: 30px; padding: 6px 12px; border-radius: 5px; background: transparent; font-size: 11px; color: #526176; line-height: 18px; }
+.business-timeline-view-switch button:hover { color: #275cb8; background: #e8f0fc; }
+.business-timeline-view-switch button.is-selected { color: #285cad; background: #fff; box-shadow: 0 1px 3px #253c6112; font-weight: 550; }
+.business-timeline-view-switch button:disabled { cursor: not-allowed; }
+.business-timeline-range-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+.business-timeline-range-tools .btn { min-height: 31px; padding: 6px 9px; font-size: 10px; border-radius: 6px; line-height: 18px; }
+.business-timeline-range-tools button:disabled { cursor: not-allowed; }
+.business-timeline-scale-note { color: #5b6e8b; font-size: 11px; line-height: 1.8; padding: 10px 0; margin: 0 0 9px; }
+.business-timeline-focus-notice { color: #526176; font-size: 11px; line-height: 1.8; margin: 0 0 12px; }
+.business-timeline-fixed-chart { --timeline-label-width: 128px; position: relative; }
+.business-timeline-fixed-axis { display: grid; grid-template-columns: var(--timeline-label-width) minmax(0, 1fr); height: 54px; border-bottom: 1px solid #dce5f1; background: #f7f9fd; }
+.business-timeline-fixed-axis > span { position: sticky; left: 0; z-index: 5; display: flex; align-items: center; padding-left: 18px; color: #5a6b84; background: #f7f9fd; font-size: 11px; border-right: 1px solid #e1e8f2; }
+.business-timeline-fixed-axis > div { position: relative; min-width: 0; }
+.business-timeline-fixed-axis > div > span { position: absolute; top: 13px; transform: translateX(-50%); color: #536987; font-size: 10px; line-height: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.business-timeline-fixed-axis time { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+.business-timeline-fixed-axis time small { font-size: 10px; line-height: 14px; }
+.business-timeline-fixed-axis .is-first time { align-items: flex-start; }
+.business-timeline-fixed-axis .is-last time { align-items: flex-end; }
+.business-timeline-fixed-axis > div > span.is-first { transform: none; padding-left: 8px; }
+.business-timeline-fixed-axis > div > span.is-last { transform: translateX(-100%); padding-right: 8px; }
+.business-timeline-fixed-labels { position: sticky; left: 0; z-index: 4; float: left; width: var(--timeline-label-width); background: #fff; border-right: 1px solid #e1e8f2; }
+.business-timeline-fixed-labels > div { height: 70px; display: flex; flex-direction: column; justify-content: center; gap: 7px; padding-left: 18px; border-bottom: 1px solid #edf1f6; }
+.business-timeline-fixed-labels b { font-size: 12px; line-height: 1.5; font-weight: 550; color: #46556c; }
+.business-timeline-fixed-labels small { color: #6d7b8f; font-size: 10px; line-height: 1.4; }
+.business-timeline-fixed-labels .is-current { background: #f4f8fe; }
+.business-timeline-fixed-labels .is-current b { color: #285cad; }
+.business-timeline-fixed-plot { position: relative; margin-left: var(--timeline-label-width); }
+.business-timeline-fixed-row { position: absolute; left: 0; right: 0; height: 70px; border-bottom: 1px solid #edf1f6; }
+.business-timeline-fixed-row > span { position: absolute; left: 18px; top: 27px; color: #748299; font-size: 10px; line-height: 16px; }
+.business-timeline-boundary-line { position: absolute; top: 0; bottom: 0; width: 1px; background: #edf1f6; pointer-events: none; }
+.business-timeline-connector { position: absolute; width: 0; border-left: 2px solid #8ca9d3; z-index: 1; pointer-events: none; }
+.business-timeline-connector.is-return { border-left-style: dashed; }
+.business-timeline-interval { position: absolute; z-index: 2; height: 40px; min-width: 0; padding: 4px 12px; border: 1px solid #8aaee2; border-radius: 4px; background: #e6effd; color: #315e9f; text-align: left; cursor: pointer; overflow: hidden; content-visibility: auto; transition: background-color .15s, color .15s; }
+.business-timeline-interval:hover { background: #d5e4fc; color: #204e96; }
+.business-timeline-interval.is-current { border-color: #356ec2; border-width: 2px; background: #e7f0ff; }
+.business-timeline-interval.is-inferred { background: #edf1f7; border-color: #849ab8; border-style: dashed; color: #576c8a; }
+.business-timeline-interval.is-selected { background: var(--accent, #2563eb); color: #fff; border-color: var(--accent, #2563eb); }
+.business-timeline-interval.is-selected:hover { background: var(--accent-hover, #1d4ed8); color: #fff; }
+.business-timeline-interval:focus-visible { outline-color: #172033; outline-offset: -3px; }
+.business-timeline-interval > span { display: block; min-width: 0; pointer-events: none; }
+.business-timeline-interval b { display: flex; align-items: baseline; gap: 7px; font-size: 11px; font-weight: 550; line-height: 15px; white-space: nowrap; overflow: hidden; }
+.business-timeline-interval b em { font-size: 9px; line-height: 1.4; font-style: normal; font-weight: 400; opacity: .85; }
+.business-timeline-interval small { display: block; margin-top: 2px; font-size: 10px; line-height: 14px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.business-timeline-interval.is-compact { border: 0; padding: 0; border-radius: 0; }
+.business-timeline-interval.is-compact > span { opacity: 0; }
+.business-timeline-chart-caption { margin: 12px 0 0; padding: 0; color: #667487; font-size: 10px; line-height: 1.8; }
+.business-timeline-legacy-status { color: #65758e; font-size: 10px; line-height: 1.8; margin: 8px 0 0; }
+.business-timeline-drilldown { min-width: 0; margin-top: 28px; padding: 25px 28px 0; border: 1px solid var(--border, #e2e8f0); border-radius: 10px; background: var(--surface, #fff); }
+.business-timeline-announcement { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.business-timeline-selected-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.business-timeline-selected-header > div { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.business-timeline-selected-header h3 { font-size: 16px; line-height: 1.4; margin: 0; font-weight: 600; }
+.business-timeline-selected-header > strong { font-size: 13px; line-height: 1.7; font-weight: 500; color: #365785; font-variant-numeric: tabular-nums; }
+.business-timeline-label { display: inline-flex; align-items: center; min-height: 22px; padding: 3px 7px; border-radius: 4px; color: #285cba; background: #eaf2ff; font-size: 10px; line-height: 1.5; font-weight: 500; }
+.business-timeline-label.is-muted { color: #607086; background: #f0f3f7; }
+.business-timeline-stage-facts { display: grid; grid-template-columns: 1.4fr 1.4fr 1fr 1fr; gap: 16px; margin: 18px 0 24px; padding-bottom: 22px; border-bottom: 1px solid var(--border, #e2e8f0); }
+.business-timeline-stage-facts dt { color: #667487; font-size: 11px; line-height: 1.6; }
+.business-timeline-stage-facts dd { margin: 6px 0 0; color: #394960; font-size: 12px; line-height: 1.8; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.business-timeline-operation-picker { margin: 0 0 22px; }
+.business-timeline-operation-picker > h4 { display: flex; gap: 9px; align-items: baseline; margin: 0 0 11px; color: #46566c; font-size: 12px; font-weight: 550; }
+.business-timeline-operation-picker > h4 span { color: #667487; font-size: 11px; font-weight: 400; }
+.business-timeline-operation-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.business-timeline-operation-options button { min-width: 0; max-width: 100%; padding: 10px 13px; text-align: left; border: 1px solid #e0e7f0; border-radius: 7px; background: #f9fbfe; color: #46566c; cursor: pointer; content-visibility: auto; contain-intrinsic-size: auto 58px; }
+.business-timeline-operation-options button:hover { background: #f0f5fd; border-color: #b7cdea; }
+.business-timeline-operation-options button.is-selected { background: #edf4ff; border-color: #7da5df; color: #285cad; }
+.business-timeline-operation-options b { display: block; font-size: 12px; font-weight: 550; line-height: 1.6; overflow-wrap: anywhere; }
+.business-timeline-operation-options span { display: block; margin-top: 4px; font-size: 10px; color: #60728c; line-height: 1.7; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.business-timeline-version-panel { min-width: 0; }
+.business-timeline-event-title { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+.business-timeline-event-title strong { font-size: 14px; line-height: 1.6; font-weight: 550; }
+.business-timeline-event-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; color: #667487; font-size: 11px; line-height: 1.8; margin-top: 8px; }
+.business-timeline-event-meta > span { display: flex; align-items: center; gap: 5px; }
+.business-timeline-event-meta time { font-variant-numeric: tabular-nums; }
+.business-timeline-event-transition { display: inline-flex; align-items: center; gap: 10px; margin-top: 15px; color: #667487; font-size: 11px; line-height: 1.6; }
+.business-timeline-event-transition > strong { color: #315f9f; font-weight: 500; }
+.business-timeline-event-note { margin: 13px 0 0; padding: 10px 12px; background: #f7f9fc; border-left: 2px solid #d0ddec; font-size: 12px; line-height: 1.8; color: #526176; white-space: pre-wrap; overflow-wrap: anywhere; }
+.business-timeline-approval { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; margin: 16px 0 0; }
+.business-timeline-approval dt { color: #667487; font-size: 10px; line-height: 1.7; }
+.business-timeline-approval dd { margin: 3px 0 0; color: #425169; font-size: 11px; line-height: 1.8; overflow-wrap: anywhere; white-space: pre-wrap; }
+.business-timeline-approval dd.business-timeline-approval-target { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.business-timeline-approval-target strong { color: #315f9f; font-weight: 500; }
+.business-timeline-approval .is-wide { grid-column: 1 / -1; }
+.business-timeline-snapshot { margin-top: 24px; padding-top: 21px; border-top: 1px solid var(--border, #e2e8f0); }
+.business-timeline-snapshot-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.business-timeline-snapshot-heading > h4 { display: flex; align-items: center; gap: 7px; margin: 0; font-size: 14px; line-height: 1.7; font-weight: 600; text-wrap: balance; }
+.business-timeline-snapshot-heading > div { display: flex; align-items: center; gap: 9px; font-size: 10px; color: #667487; }
+.business-timeline-snapshot-heading b { color: #315f9f; font-size: 11px; font-weight: 550; }
+.business-timeline-snapshot-note { margin: 8px 0 22px; font-size: 11px; line-height: 1.8; color: #667487; }
+.business-timeline-snapshot-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 28px; margin: 0; }
+.business-timeline-snapshot-fields > div { min-width: 0; }
+.business-timeline-snapshot-fields dt { font-size: 11px; color: #667487; line-height: 1.6; }
+.business-timeline-snapshot-fields dd { margin: 5px 0 0; font-size: 13px; line-height: 1.8; color: #35445b; overflow-wrap: anywhere; white-space: pre-wrap; font-variant-numeric: tabular-nums; }
+.business-timeline-snapshot-fields dd.is-empty { color: #6c788b; }
+.business-timeline-snapshot-fields .is-wide { grid-column: 1 / -1; }
+.business-timeline-snapshot-items, .business-timeline-snapshot-attachments { margin-top: 28px; }
+.business-timeline-data-heading { font-size: 12px; font-weight: 550; line-height: 1.7; margin: 0 0 14px; color: #46566c; text-wrap: balance; }
+.business-timeline-data-heading span { margin-left: 7px; color: #667487; font-size: 11px; font-weight: 400; }
+.business-timeline-items-scroll { overflow-x: auto; border: 1px solid #e5ebf3; border-radius: 7px; scrollbar-width: thin; }
+.business-timeline-items-scroll table { width: 100%; min-width: 380px; border-collapse: collapse; font-size: 11px; }
+.business-timeline-items-scroll th { padding: 10px 11px; font-size: 10px; font-weight: 450; text-align: left; background: #f7f9fc; color: #637084; white-space: nowrap; border: 0; }
+.business-timeline-items-scroll td { padding: 10px 11px; border-top: 1px solid #e9eef5; font-size: 11px; vertical-align: top; color: #40516c; font-variant-numeric: tabular-nums; }
+.business-timeline-items-scroll tbody tr { content-visibility: auto; contain-intrinsic-size: auto 48px; }
+.business-timeline-items-scroll th:not(:first-child), .business-timeline-items-scroll td:not(:first-child) { text-align: right; white-space: nowrap; }
+.business-timeline-items-scroll td b { font-size: 11px; font-weight: 450; overflow-wrap: anywhere; }
+.business-timeline-items-scroll td small { display: block; font-size: 10px; color: #6d7a8e; margin-top: 4px; }
+.business-timeline-amounts { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 16px 28px; margin: 16px 0 0; padding: 16px 0 0; }
+.business-timeline-amounts > div { text-align: right; }
+.business-timeline-amounts dt { color: #667487; font-size: 11px; line-height: 1.7; }
+.business-timeline-amounts dd { margin: 6px 0 0; color: #46566c; font-size: 12px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.business-timeline-amounts .is-total dd { color: #275ca8; font-size: 16px; font-weight: 600; }
+.business-timeline-attachment-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 0 0 12px; }
+.business-timeline-attachment-heading .business-timeline-data-heading { margin: 0; }
+.business-timeline-upload.btn { position: relative; min-height: 34px; padding: 6px 12px; border-radius: 7px; font-size: 11px; cursor: pointer; }
+.business-timeline-upload input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+.business-timeline-upload:focus-within { outline: 2px solid var(--accent, #2563eb); outline-offset: 3px; }
+.business-timeline-upload.is-disabled { opacity: .58; cursor: wait; }
+.business-timeline-attachment-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.business-timeline-attachment-list li { min-width: 0; content-visibility: auto; contain-intrinsic-size: auto 64px; }
+.business-timeline-attachment-list a, .business-timeline-historical-file { display: flex; align-items: center; gap: 11px; min-height: 60px; padding: 12px 14px; border: 1px solid #e1e7f0; border-radius: 7px; text-decoration: none; color: #46566c; background: #f9fbfe; }
+.business-timeline-attachment-list a:hover { background: #f0f5fd; border-color: #aac4e8; color: #285cad; }
+.business-timeline-attachment-list a:focus-visible { outline: 2px solid var(--accent, #2563eb); outline-offset: 3px; }
+.business-timeline-attachment-list svg { flex-shrink: 0; }
+.business-timeline-attachment-list a > span, .business-timeline-historical-file > span { min-width: 0; flex: 1; }
+.business-timeline-attachment-list b { display: block; font-size: 12px; line-height: 1.7; font-weight: 500; overflow-wrap: anywhere; }
+.business-timeline-attachment-list small { display: block; margin-top: 4px; color: #667487; font-size: 10px; line-height: 1.7; }
+.business-timeline-inline-empty { display: flex; align-items: center; gap: 7px; margin: 0; color: #667487; font-size: 12px; line-height: 1.8; overflow-wrap: anywhere; }
+.business-timeline-fallback-note { padding: 12px 14px; margin: 20px 0 0; background: #f3f7fc; border-left: 2px solid #b4c7e1; color: #5c6d85; font-size: 12px; line-height: 1.8; }
+.business-timeline-record-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px 24px; margin: 24px -28px 0; padding: 17px 28px; border-top: 1px solid #e5eaf2; background: #fafbfd; border-radius: 0 0 10px 10px; }
+.business-timeline-footer-info { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; color: #667487; font-size: 11px; line-height: 1.8; }
+.business-timeline-footer-info .text-btn { font-size: 11px; min-height: 32px; }
+.business-timeline-record-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-left: auto; }
+.business-timeline-record-actions .btn { min-height: 35px; border-radius: 7px; font-size: 12px; white-space: nowrap; }
+.business-timeline-record-actions .business-delete-action { color: #5b6472; }
+.business-timeline-snapshot-dates { display: flex; flex-wrap: wrap; gap: 8px 20px; padding-top: 22px; margin-top: 22px; border-top: 1px solid #edf0f5; font-size: 10px; line-height: 1.7; color: #667487; font-variant-numeric: tabular-nums; }
+.business-timeline-snapshot-empty { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px; text-align: center; color: #667487; min-height: 140px; }
+.business-timeline-snapshot-empty svg { color: #8a9bb4; }
+.business-timeline-snapshot-empty p { font-size: 12px; line-height: 1.8; margin: 0; }
+.business-timeline-snapshot-empty small { font-size: 11px; line-height: 1.7; }
+.business-timeline-no-events { color: #667487; font-size: 11px; line-height: 1.8; margin: 15px 0; }
+.business-timeline-state { min-height: 240px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; border-top: 1px solid var(--border, #e2e8f0); padding: 28px; color: #637084; }
+.business-timeline-state svg { color: #8a9bb4; }
+.business-timeline-state strong { color: #42516a; font-size: 14px; line-height: 1.7; font-weight: 550; margin-top: 3px; }
+.business-timeline-state p { font-size: 12px; line-height: 1.8; margin: 0 0 4px; max-width: 440px; overflow-wrap: anywhere; }
+.business-timeline-state .btn { font-size: 12px; }
+.business-timeline-state.is-error svg { color: #a85454; }
+.business-timeline-loading { padding: 20px 0; min-height: 270px; border-top: 1px solid var(--border, #e2e8f0); }
+.business-timeline-loading > div { display: flex; align-items: center; margin-top: 20px; gap: 20px; height: 30px; }
+.business-timeline-loading > div span { width: 100px; height: 13px; flex-shrink: 0; border-radius: 3px; background: #edf1f6; }
+.business-timeline-loading > div i { display: block; height: 16px; border-radius: 3px; background: #e3ebf7; }
+.business-timeline-skeleton-line { display: block; width: 55%; height: 10px; border-radius: 3px; background: #edf1f6; }
+.business-timeline-loading p { font-size: 11px; color: #667487; margin-top: 25px; }
+@media (max-width: 1000px) {
+  .business-timeline-summary { gap: 24px; flex-wrap: wrap; }
+  .business-timeline-summary > div { flex-basis: 100%; margin: -8px 0 0; }
+  .business-timeline-stage-facts { grid-template-columns: 1fr 1fr; }
+  .business-timeline-snapshot-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .business-timeline-header { gap: 15px; }
+  .business-timeline-header h2 { font-size: 16px; }
+  .business-timeline-header p { max-width: 38ch; }
+  .business-timeline-summary { gap: 20px; }
+  .business-timeline-summary b { font-size: 16px; }
+  .business-timeline-chart-tools { align-items: flex-start; }
+  .business-timeline-selected-header { align-items: flex-start; flex-wrap: wrap; gap: 8px; }
+  .business-timeline-stage-facts { column-gap: 14px; }
+  .business-timeline-drilldown { padding: 21px 18px 0; }
+  .business-timeline-record-footer { margin-left: -18px; margin-right: -18px; padding: 16px 18px; }
+  .business-timeline-attachment-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 440px) {
+  .business-timeline-header h2 { font-size: 15px; }
+  .business-timeline-header p { font-size: 11px; }
+  .business-timeline-refresh.btn { padding: 7px 10px; min-height: 34px; }
+  .business-timeline-summary { column-gap: 22px; row-gap: 17px; }
+  .business-timeline-summary > span:last-of-type { flex-basis: 100%; }
+  .business-timeline-summary > div { font-size: 9px; flex-wrap: wrap; margin-top: 0; }
+  .business-timeline-stage-facts { grid-template-columns: 1fr; gap: 14px; }
+  .business-timeline-stage-facts > div { display: grid; grid-template-columns: 66px minmax(0, 1fr); gap: 12px; }
+  .business-timeline-stage-facts dd { margin: 0; }
+  .business-timeline-snapshot-fields { grid-template-columns: 1fr; gap: 16px; }
+  .business-timeline-event-meta { gap: 8px; }
+  .business-timeline-operation-options button { width: 100%; }
+  .business-timeline-amounts { justify-content: flex-start; gap: 16px 24px; }
+  .business-timeline-amounts > div { min-width: 100px; text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) { .business-timeline button { transition: none; } }
+@media print { .business-timeline-refresh, .business-timeline-record-footer, .business-timeline-upload { display: none !important; } .business-timeline-chart-scroll { overflow: visible; } .business-timeline-fixed-chart { width: 100% !important; } .business-timeline-drilldown { border: 0; padding-left: 0; padding-right: 0; } }
+@media print {
+  .business-timeline-chart-tools { display:none!important; }
+  .business-timeline-interval { display:block!important; break-inside:avoid; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+  .business-timeline-fixed-chart { break-inside:avoid; }
+}

@@ -1,0 +1,10 @@
+import {build} from 'esbuild';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {dirname,resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=dirname(fileURLToPath(import.meta.url));
+const out=resolve(root,'../output/销售订单录入独立页面');
+await mkdir(out+'/assets',{recursive:true});
+await build({absWorkingDir:root,entryPoints:{order:'order-page.jsx'},bundle:true,minify:true,outdir:out+'/assets',entryNames:'[name]',platform:'browser',target:['chrome110','safari16'],jsx:'automatic',legalComments:'eof'});
+const v=Date.now().toString(36);const html=(await readFile(root+'/order.html','utf8')).replace(/assets\/order\.(css|js)/g,'$&?v='+v);await writeFile(out+'/index.html',html);
+console.log(out);
